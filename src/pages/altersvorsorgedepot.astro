@@ -10,7 +10,8 @@ import BaseLayout from "../layouts/BaseLayout.astro";
     ========================================================== -->
 
     <section class="avd-hero riester-hero">
-      <div class="container">
+      <div class="container hero-grid">
+        <div>
         <p class="eyebrow">PRIVATE ALTERSVORSORGE 2027 · RIESTER · ALTERSVORSORGEDEPOT</p>
         <h1>Private Altersvorsorge 2027: Neue Möglichkeiten verstehen.</h1>
         <p class="lead">Ob Neueinstieg oder bestehender Riester-Vertrag: Erst verstehen, dann entscheiden.</p>
@@ -19,6 +20,15 @@ import BaseLayout from "../layouts/BaseLayout.astro";
           <a class="btn" href="#webinare">Webinare im Januar 2027</a>
           <a class="btn btn--ghost" href="#riester-bestand">Bestehenden Riester-Vertrag einordnen</a>
         </div>
+        </div>
+        <aside class="card orientation-card" aria-labelledby="orientation-heading">
+          <p class="eyebrow">PERSÖNLICHE ORIENTIERUNG</p>
+          <h2 id="orientation-heading">Was bedeutet die Reform für Sie persönlich?</h2>
+          <p>Nicht jede Frage lässt sich mit allgemeinen Informationen beantworten. Gerne ordne ich mit Ihnen gemeinsam Ihre persönliche Ausgangssituation ein.</p>
+          <a class="btn" href="https://chgradt-gradt-consulting.zohobookings.eu/#/242656000000190002">Orientierungsgespräch vereinbaren</a>
+          <p class="small">20 Minuten · Unverbindlich</p>
+          <p><strong>Christian Gradt</strong><br />Dipl.-Betriebswirt (FH)</p>
+        </aside>
       </div>
     </section>
 
@@ -77,7 +87,7 @@ import BaseLayout from "../layouts/BaseLayout.astro";
               Ordnen Sie ein, wie das neue Altersvorsorgedepot funktioniert,
               welche Förderlogik vorgesehen ist und welche neuen Wahlmöglichkeiten entstehen.
             </p>
-            <a href="#webinare">Webinar zur Reform ansehen →</a>
+            <a href="#broschuere">Broschüre &amp; Expertenwissen ansehen →</a>
           </article>
 
           <article class="riesterEntryCard">
@@ -1338,8 +1348,23 @@ import BaseLayout from "../layouts/BaseLayout.astro";
       <div class="container">
         <p class="eyebrow">INFORMATIONSMATERIAL</p>
         <h2>Broschüren und Expertenwissen</h2>
-        <p>Unsere Informationsunterlagen werden derzeit an den aktuellen Stand der Reform angepasst. Bis zur Veröffentlichung der aktualisierten Fassungen steht die bisherige Broschürenanforderung nicht zur Verfügung.</p>
-        <a class="btn btn--ghost" href="#webinare">Zu den Webinaren</a>
+        <p>Unsere Informationsunterlagen helfen Ihnen, die Reform und Ihre eigenen Fragestellungen besser einzuordnen.</p>
+        <p class="notice notice--gold"><strong>Hinweis zum Informationsstand:</strong> Die bisherigen Ausgaben werden derzeit aktualisiert. Einzelne Angaben zu Förderung, Besteuerung und gesetzlichen Regelungen können vom aktuellen Rechtsstand abweichen. Bitte verwenden Sie die Unterlagen nicht als alleinige Grundlage für Vertragsentscheidungen.</p>
+        <div class="webinar-grid">
+          <article class="card webinar-card">
+            <h3>Das neue Altersvorsorgedepot ab 2027</h3>
+            <p>Grundlagen und Fragen zum Umgang mit bestehenden Riester-Verträgen.</p>
+            <p class="small">PDF · 15 Seiten · bisherige Ausgabe</p>
+            <a class="btn btn--ghost" href="/downloads/Altersvorsorgedepot_Broschuere.pdf" target="_blank" rel="noopener noreferrer">Broschüre öffnen (PDF)</a>
+          </article>
+          <article class="card webinar-card">
+            <h3>Experten-Anhang Altersvorsorgedepot</h3>
+            <p>Vertiefende Informationen zu Förderung, Anlage und steuerlichen Rahmenbedingungen.</p>
+            <p class="small">PDF · 14 Seiten · bisherige Ausgabe</p>
+            <a class="btn btn--ghost" href="/downloads/Altersvorsorgedepot_Expertenanhang.pdf" target="_blank" rel="noopener noreferrer">Experten-Anhang öffnen (PDF)</a>
+          </article>
+        </div>
+        <p class="small webinar-note">Kostenlos · Ohne Registrierung · Ohne Verpflichtung</p>
       </div>
     </section>
 
@@ -5767,7 +5792,11 @@ import BaseLayout from "../layouts/BaseLayout.astro";
         min-height: 0;
       }
     }
-      .webinar-section { background: #f7f9f7; }
+      .orientation-card { align-self: center; min-width: 0; border-top: 4px solid #D87808; }
+    .orientation-card h2 { font-size: 1.5rem; line-height: 1.3; }
+    .orientation-card .btn { white-space: normal; text-align: center; }
+    .orientation-card .small { margin-top: 10px; }
+    .webinar-section { background: #f7f9f7; }
     .webinar-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; margin-top: 24px; }
     .webinar-card { display: flex; flex-direction: column; border-top: 4px solid #D87808; }
     .webinar-card h3 { color: #284830; line-height: 1.35; }

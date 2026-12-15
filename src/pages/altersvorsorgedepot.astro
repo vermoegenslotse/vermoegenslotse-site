@@ -32,6 +32,36 @@ import BaseLayout from "../layouts/BaseLayout.astro";
       </div>
     </section>
 
+    <section class="section audience-section" id="ausgangssituationen" aria-labelledby="audience-heading">
+      <div class="container sectionHeader">
+        <p class="eyebrow">Welche Situation trifft auf Sie zu?</p>
+        <h2 id="audience-heading">Vier typische Ausgangslagen – vier unterschiedliche Fragen</h2>
+        <p>Nicht das Produkt entscheidet über den nächsten Schritt, sondern Ihre persönliche Ausgangssituation. Finden Sie heraus, welche Fragen für Sie wichtig sind und wo Sie Antworten erhalten.</p>
+      </div>
+      <div class="container cards-grid audience-grid">
+        <article class="miniCard audience-card">
+          <h3>Ich habe bereits einen Riester-Vertrag.</h3>
+          <p>Behalten oder übertragen? Erfahren Sie, welche Garantien, Kosten und Vertragsrechte Sie vor einer Entscheidung prüfen sollten.</p>
+          <a href="#riester-bestand">Bestehenden Vertrag einordnen →</a>
+        </article>
+        <article class="miniCard audience-card">
+          <h3>Ich möchte mit der geförderten Altersvorsorge beginnen.</h3>
+          <p>Wie funktioniert das Altersvorsorgedepot und welche Rolle kann es in meiner Vorsorge spielen? Lernen Sie die Grundlagen kennen.</p>
+          <a href="#webinare">Webinar für Neueinsteiger ansehen →</a>
+        </article>
+        <article class="miniCard audience-card">
+          <h3>Ich habe Kinder und möchte für später vorsorgen.</h3>
+          <p>Welche Rolle können Kinderzulagen spielen und wie kann sich die Förderung im Laufe der Jahre verändern? Ordnen Sie die Möglichkeiten für Ihre Familie ein.</p>
+          <a href="#webinare">Fördermöglichkeiten im Webinar verstehen →</a>
+        </article>
+        <article class="miniCard audience-card">
+          <h3>Ich bin selbstständig und organisiere meine Vorsorge selbst.</h3>
+          <p>Kommt die geförderte Altersvorsorge für mich infrage? Klären Sie, welche Voraussetzungen und weiteren Vorsorgebausteine für Sie relevant sind.</p>
+          <a href="#webinare">Grundlagen und Voraussetzungen kennenlernen →</a>
+        </article>
+      </div>
+    </section>
+
     <section class="section webinar-section" id="webinare" aria-labelledby="webinar-heading">
       <div class="container">
         <p class="eyebrow">VERMÖGENSLOTSE · WISSEN</p>
@@ -1208,72 +1238,7 @@ import BaseLayout from "../layouts/BaseLayout.astro";
     </section>
 
 
-    <!-- =========================================================
-         ENTSCHEIDUNGSSITUATIONEN
-    ========================================================== -->
 
-    <section class="section audience-section">
-
-      <div class="container sectionHeader">
-
-        <p class="eyebrow">Welche Situation trifft auf Sie zu?</p>
-
-        <h2>
-          Vier typische Ausgangslagen – vier unterschiedliche Fragen
-        </h2>
-
-        <p>
-          Nicht das Produkt entscheidet über den nächsten Schritt,
-          sondern Ihre persönliche Ausgangssituation.
-        </p>
-
-      </div>
-
-
-      <div class="container cards-grid">
-
-        <div class="miniCard">
-          <strong>Bestehender Riester-Vertrag</strong>
-
-          <p>
-            Welche Garantien, Kosten, Rentenfaktoren und Vertragsrechte
-            sind bereits vorhanden – und was wäre bei einer Veränderung zu beachten?
-          </p>
-        </div>
-
-
-        <div class="miniCard">
-          <strong>Neu in der geförderten Vorsorge</strong>
-
-          <p>
-            Welche Förderung könnte erreichbar sein und wie lässt sich
-            das Altersvorsorgedepot sinnvoll in die eigene Vorsorgestruktur einordnen?
-          </p>
-        </div>
-
-
-        <div class="miniCard">
-          <strong>Familie mit Kindern</strong>
-
-          <p>
-            Welche Rolle können Kinderzulagen spielen – und wie verändert
-            sich die Förderwirkung über die Jahre?
-          </p>
-        </div>
-
-
-        <div class="miniCard">
-          <strong>Selbstständig</strong>
-
-          <p>
-            Könnte die neue Förderwelt künftig relevant sein und welche
-            anderen Vorsorgebausteine müssen dabei mitgedacht werden?
-          </p>
-        </div>
-
-      </div>
-
-    </section>
 
 
     <!-- =========================================================
@@ -5792,7 +5757,12 @@ import BaseLayout from "../layouts/BaseLayout.astro";
         min-height: 0;
       }
     }
-      .orientation-card { align-self: center; min-width: 0; border-top: 4px solid #D87808; }
+      .audience-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .audience-card { display: flex; flex-direction: column; }
+    .audience-card h3 { color: #284830; font-size: 1.15rem; line-height: 1.35; }
+    .audience-card a { margin-top: auto; color: #284830; font-weight: 700; }
+    @media (max-width: 760px) { .audience-grid { grid-template-columns: 1fr; } }
+    .orientation-card { align-self: center; min-width: 0; border-top: 4px solid #D87808; }
     .orientation-card h2 { font-size: 1.5rem; line-height: 1.3; }
     .orientation-card .btn { white-space: normal; text-align: center; }
     .orientation-card .small { margin-top: 10px; }

@@ -278,13 +278,19 @@ import BaseLayout from "../layouts/BaseLayout.astro";
       </div>
 
       <div class="zohoFormEmbed">
-        <iframe
+        <div class="pdfRequestGate" style="padding: 1rem; text-align: left;">
+          <p>Die Berechnung bleibt zunächst in Ihrem Browser. Erst beim Öffnen des PDF-Formulars werden Ihre aktuellen Berechnungsdaten über eine verschlüsselte Verbindung an Zoho Forms übermittelt und in der Formular-URL übergeben. Die PDF-Anforderung erfolgt anschließend über das Formular.</p>
+          <p><a href="/recht/datenschutz/">Datenschutzhinweise</a></p>
+          <button type="button" class="btn" id="blindspotZohoFormRequest" aria-controls="blindspotZohoForm" aria-expanded="false" disabled>Persönliche PDF-Auswertung anfordern</button>
+          <p id="blindspotZohoFormStatus" role="status" aria-live="polite"></p>
+          <noscript>Für die PDF-Anforderung muss JavaScript aktiviert sein.</noscript>
+        </div>
+        <iframe style="display:none;"
           id="blindspotZohoForm"
           aria-label="Depot Blindflecken Check PDF anfordern"
           title="Depot Blindflecken Check PDF anfordern"
           frameborder="0"
           loading="lazy"
-          src="https://forms.zohopublic.eu/christiangradtconsulting1/form/DepotBlindfleckenCheck/formperma/o8zNje2ro2Addqzesju20QMu3dcTLRgUVRvtLHIk8Ug"
         ></iframe>
       </div>
     </div>
@@ -381,13 +387,14 @@ import BaseLayout from "../layouts/BaseLayout.astro";
     </div>
   </section>
 
+  <script is:inline src="/scripts/calculator-pdf-privacy.js"></script>
   <script is:inline>
     function initBlindspotCheck() {
       const scoreInputs = Array.from(document.querySelectorAll('[data-score]'));
       if (!scoreInputs.length) return;
 
       const formBaseUrl = "https://forms.zohopublic.eu/christiangradtconsulting1/form/DepotBlindfleckenCheck/formperma/o8zNje2ro2Addqzesju20QMu3dcTLRgUVRvtLHIk8Ug";
-      const zohoFrame = document.getElementById('blindspotZohoForm');
+      const pdfRequest = window.CGCCalculatorPdfGate?.create('blindspotZohoForm');
 
       const strengthMap = {
         0: 'Verständlichkeit des Depots',
@@ -423,10 +430,9 @@ import BaseLayout from "../layouts/BaseLayout.astro";
         });
       };
 
-      function updateZohoForm(paramsObj) {
-        if (!zohoFrame) return;
+      function prepareZohoForm(paramsObj) {
         const params = new URLSearchParams(paramsObj);
-        zohoFrame.src = `${formBaseUrl}?${params.toString()}`;
+        pdfRequest?.prepare(`${formBaseUrl}?${params.toString()}`);
       }
 
       function calculateBlindspotScore() {
@@ -488,7 +494,7 @@ import BaseLayout from "../layouts/BaseLayout.astro";
           setHtml('recommendationList', '<li>Behalten Sie besonders Entnahmefähigkeit, Reservebildung und Anpassungslogik im Blick.</li><li>Auch solide Strukturen profitieren von einer externen Überprüfung auf blinde Flecken.</li><li>Ein kurzer Abgleich kann helfen, Sicherheit und Steuerbarkeit weiter zu schärfen.</li>');
         }
 
-        updateZohoForm({
+        prepareZohoForm({
           datum: getGermanDateLong(),
           score: String(total),
           ergebnisstufe: level,

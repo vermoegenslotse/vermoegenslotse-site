@@ -332,13 +332,19 @@ import BaseLayout from "../layouts/BaseLayout.astro";
       </div>
 
       <div class="pdfOptinForm">
+        <div class="pdfRequestGate" style="padding: 1rem; text-align: left;">
+          <p>Die Berechnung bleibt zunächst in Ihrem Browser. Erst beim Öffnen des PDF-Formulars werden Ihre aktuellen Berechnungsdaten über eine verschlüsselte Verbindung an Zoho Forms übermittelt und in der Formular-URL übergeben. Die PDF-Anforderung erfolgt anschließend über das Formular.</p>
+          <p><a href="/recht/datenschutz/">Datenschutzhinweise</a></p>
+          <button type="button" class="btn" id="zohoFrameRequest" aria-controls="zohoFrame" aria-expanded="false" disabled>Persönliche PDF-Auswertung anfordern</button>
+          <p id="zohoFrameStatus" role="status" aria-live="polite"></p>
+          <noscript>Für die PDF-Anforderung muss JavaScript aktiviert sein.</noscript>
+        </div>
         <iframe
           id="zohoFrame"
           aria-label="Ruhestands-Navigator"
           frameborder="0"
           scrolling="no"
-          style="width:100%;height:900px;border:none;overflow:hidden;"
-          src="https://forms.zohopublic.eu/christiangradtconsulting1/form/RuhestandsNavigator/formperma/lQFs-HJBhg8zIB9e5h-I47jcUdaD8kyk-X-deTuVMMU"
+          style="display:none;width:100%;height:900px;border:none;overflow:hidden;"
         ></iframe>
       </div>
     </div>
@@ -423,11 +429,13 @@ import BaseLayout from "../layouts/BaseLayout.astro";
     </div>
   </section>
 
+  <script is:inline src="/scripts/calculator-pdf-privacy.js"></script>
   <script is:inline>
     const el = (id) => document.getElementById(id);
     const ids = ["currentAge","retirementAge","lifeExpectancy","desiredIncome","statePension","privatePension","currentSavings","inflationRate","pensionIncrease","expectedReturn","taxRate","retirementReturn","retirementInflation"];
     const inputs = ids.map((id) => el(id)).filter(Boolean);
     const zohoBase = "https://forms.zohopublic.eu/christiangradtconsulting1/form/RuhestandsNavigator/formperma/lQFs-HJBhg8zIB9e5h-I47jcUdaD8kyk-X-deTuVMMU";
+    const pdfRequest = window.CGCCalculatorPdfGate?.create("zohoFrame");
 
     function parseNum(value) {
       const n = Number(value);
@@ -515,17 +523,14 @@ import BaseLayout from "../layouts/BaseLayout.astro";
         kapitalluecke_ruhestart: data.kapitalluecke_ruhestart,
         kapitalreichweite: data.kapitalreichweite,
         datum: data.datum,
-        status: data.status,
-        ztest: Date.now().toString()
+        status: data.status
       });
 
       return `${zohoBase}?${params.toString()}`;
     }
 
-    function updateZohoFrame(payload) {
-      const frame = el("zohoFrame");
-      if (!frame) return;
-      frame.src = buildZohoUrl(payload);
+    function prepareZohoForm(payload) {
+      pdfRequest?.prepare(buildZohoUrl(payload));
     }
 
     function calculate() {
@@ -666,7 +671,7 @@ import BaseLayout from "../layouts/BaseLayout.astro";
       el("barLabelRetirement").textContent = formatCurrency(gapAtRetirement);
       el("chartCaption").textContent = "Die Vergleichsgrafik zeigt, wie sich die monatliche Versorgungslücke von heute bis zum Ruhestandsbeginn unter den gewählten Annahmen verändern kann.";
 
-      updateZohoFrame({
+      prepareZohoForm({
         versorgungsluecke_heute: formatNumberPlain(gapToday),
         versorgungsluecke_ruhestandsbeginn: formatNumberPlain(gapAtRetirement),
         zielkapital_ruhestandsbeginn: formatNumberPlain(requiredCapital),

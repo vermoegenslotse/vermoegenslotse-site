@@ -1194,7 +1194,7 @@ import BaseLayout from "../layouts/BaseLayout.astro";
             </ul>
 
             <div class="pdfDataNotice">
-              <strong>Ihre Berechnung wird automatisch übernommen.</strong>
+              <strong>Ihre Berechnung wird nach Ihrer Anforderung übernommen.</strong>
 
               <p>
                 Sie müssen die Werte aus dem Rechner nicht noch einmal eingeben.
@@ -1207,13 +1207,19 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 
           <div class="pdfOptinForm">
 
+            <div class="pdfRequestGate" style="padding: 1rem; text-align: left;">
+              <p>Die Berechnung bleibt zunächst in Ihrem Browser. Erst beim Öffnen des PDF-Formulars werden Ihre aktuellen Berechnungsdaten über eine verschlüsselte Verbindung an Zoho Forms übermittelt und in der Formular-URL übergeben. Die PDF-Anforderung erfolgt anschließend über das Formular.</p>
+              <p><a href="/recht/datenschutz/">Datenschutzhinweise</a></p>
+              <button type="button" class="btn" id="avdZohoFrameRequest" aria-controls="avdZohoFrame" aria-expanded="false" disabled>Persönliche PDF-Auswertung anfordern</button>
+              <p id="avdZohoFrameStatus" role="status" aria-live="polite"></p>
+              <noscript>Für die PDF-Anforderung muss JavaScript aktiviert sein.</noscript>
+            </div>
             <iframe
               id="avdZohoFrame"
               aria-label="Altersvorsorgedepot persönliche Berechnung"
               frameborder="0"
               scrolling="no"
-              style="width:100%;height:900px;border:none;overflow:hidden;"
-              src="https://forms.zohopublic.eu/christiangradtconsulting1/form/AltersvorsorgedepotBerechnung/formperma/2lza9HuTGCkPr3wQMKak8HIgwP1lXtO6hGQvT_hxuvE"
+              style="display:none;width:100%;height:900px;border:none;overflow:hidden;"
             ></iframe>
 
           </div>
@@ -1453,6 +1459,7 @@ import BaseLayout from "../layouts/BaseLayout.astro";
        RECHNER + ZOHO PDF PREFILL
   ========================================================== -->
 
+  <script is:inline src="/scripts/calculator-pdf-privacy.js"></script>
   <script is:inline>
 
     const zohoCalculationBase =
@@ -1463,8 +1470,7 @@ import BaseLayout from "../layouts/BaseLayout.astro";
       "AVD-2026-08-v1";
 
 
-    let zohoUpdateTimer =
-      null;
+    const pdfRequest = window.CGCCalculatorPdfGate?.create("avdZohoFrame");
 
 
     function numberPlain(
@@ -1982,41 +1988,8 @@ import BaseLayout from "../layouts/BaseLayout.astro";
     }
 
 
-    function updateZohoFrame(
-      result
-    ) {
-
-      const frame =
-        document.getElementById(
-          "avdZohoFrame"
-        );
-
-
-      if (!frame) return;
-
-
-      const nextUrl =
-        buildZohoUrl(
-          result
-        );
-
-
-      clearTimeout(
-        zohoUpdateTimer
-      );
-
-
-      zohoUpdateTimer =
-        setTimeout(
-          () => {
-
-            frame.src =
-              nextUrl;
-
-          },
-          350
-        );
-
+    function prepareZohoForm(result) {
+      pdfRequest?.prepare(buildZohoUrl(result));
     }
 
 
@@ -3636,9 +3609,7 @@ import BaseLayout from "../layouts/BaseLayout.astro";
       );
 
 
-      updateZohoFrame(
-        result
-      );
+      prepareZohoForm(result);
 
     }
 

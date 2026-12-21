@@ -256,29 +256,14 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 
 <div class="homeProvenExpert">
 
-  <p class="homeTrustLabel">
-    VERIFIZIERTE BEWERTUNGEN
-  </p>
+  <p class="homeTrustLabel">KUNDENBEWERTUNGEN</p>
 
   <div class="homeProvenExpertInner">
-
-    <!-- ProvenExpert Bewertungssiegel -->
-    <div id="pewl"></div>
-
-    <script
-      is:inline
-      type="text/javascript"
-      src="https://www.provenexpert.com/widget/landing_christian-gradt-consulting.js?feedback=1&avatar=1&competence=1&language=de-de&style=white"
-      async
-    ></script>
-
-    <link
-      rel="stylesheet"
-      type="text/css"
-      href="https://www.provenexpert.com/css/widget_landing.css"
-      media="screen,print"
-    />
-    <!-- ProvenExpert Bewertungssiegel Ende -->
+    <h3>Erfahrungen mit Christian Gradt Consulting</h3>
+    <p>Lesen Sie die aktuellen Bewertungen direkt auf ProvenExpert.</p>
+    <a class="homeSecondaryButton" href="https://www.provenexpert.com/de-de/christian-gradt-consulting/" target="_blank" rel="noopener noreferrer">
+      Bewertungen auf ProvenExpert ansehen ↗
+    </a>
 
   </div>
 
@@ -1413,13 +1398,27 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 
 .homeProvenExpertInner {
   width: 100%;
-  overflow: visible;
+  text-align: center;
 }
 
+.homeProvenExpertInner h3 {
+  margin: 0 0 8px;
+  color: var(--c-primary);
+  font-size: 1.2rem;
+}
 
-.homeProvenExpertInner #pewl {
-  width: 100% !important;
-  max-width: 100% !important;
+.homeProvenExpertInner p {
+  margin: 0 0 18px;
+  color: rgba(40,72,48,.85);
+  line-height: 1.6;
+}
+
+.homeProvenExpertInner a {
+  display: inline-flex;
+  justify-content: center;
+  text-align: center;
+  white-space: normal;
+  max-width: 100%;
 }
 
     

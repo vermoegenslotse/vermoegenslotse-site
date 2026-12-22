@@ -1,0 +1,47 @@
+import { buildReport } from "../lib/vermcheck-report.js";
+import { evaluateProfile } from "../../public/vermcheck/vermcheck.js";
+
+const hosts = new Set(["xn--vermgenslotse-lmb.de","www.xn--vermgenslotse-lmb.de"]);
+const reply = (status, data) => new Response(JSON.stringify(data), {status,headers:{"Content-Type":"application/json; charset=utf-8","Cache-Control":"no-store"}});
+export async function onRequestPost({request,env}) {
+  const origin = request.headers.get("Origin");
+  if (!origin || origin !== new URL(request.url).origin) return reply(403,{ok:false,error:"Anfrage nicht erlaubt."});
+  if (!(request.headers.get("Content-Type")||"").toLowerCase().startsWith("application/json")) return reply(415,{ok:false});
+  if (!env.TURNSTILE_SECRET_KEY || !env.ZOHO_VERMOGENSCHECK_WEBHOOK_URL) return reply(503,{ok:false,error:"Dienst vorübergehend nicht verfügbar."});
+  try {
+    const reader=request.body?.getReader();
+    if(!reader) return reply(400,{ok:false});
+    const decoder=new TextDecoder();
+    let raw="", size=0;
+    while(true){
+      const {done,value}=await reader.read();
+      if(done) break;
+      size+=value.byteLength;
+      if(size>8192){await reader.cancel();return reply(413,{ok:false});}
+      raw+=decoder.decode(value,{stream:true});
+    }
+    raw+=decoder.decode();
+    let input;
+    try{input=JSON.parse(raw);}catch{return reply(400,{ok:false});}
+    if(!input || typeof input!=="object" || !evaluateProfile(input.answers)) return reply(400,{ok:false,error:"Ungültige Antworten."});
+    for(const field of ["vorname","nachname","email","token"]){
+      if(typeof input[field]!=="string") return reply(400,{ok:false,error:"Pflichtfelder fehlen."});
+      input[field]=input[field].trim();
+    }
+    if(!input.vorname||!input.nachname||input.vorname.length>100||input.nachname.length>100||/[\x00-\x1f\x7f]/.test(input.vorname+input.nachname)||input.email.length>254||!/^[^\s@,;<>]+@[^\s@,;<>]+\.[^\s@,;<>]+$/.test(input.email)||!input.token||input.token.length>2048) return reply(400,{ok:false,error:"Bitte prüfen Sie Ihre Angaben."});
+    const verify=await fetch("https://challenges.cloudflare.com/turnstile/v0/siteverify",{method:"POST",body:new URLSearchParams({secret:env.TURNSTILE_SECRET_KEY,response:input.token}),signal:AbortSignal.timeout(10000)});
+    const result=await verify.json();
+    if(!verify.ok||!result.success||!hosts.has(result.hostname)||result.action!=="vermoegensbericht") return reply(403,{ok:false,error:"Sicherheitsprüfung fehlgeschlagen. Bitte erneut versuchen."});
+    // Fail closed until durable rate limiting is configured.
+    if(!env.VERMOGENSCHECK_LIMITER) return reply(503,{ok:false,error:"Berichtsversand noch nicht verfügbar."});
+    const limit=await env.VERMOGENSCHECK_LIMITER.limit({key:input.email.toLowerCase()});
+    if(!limit.success) return reply(429,{ok:false,error:"Bitte versuchen Sie es später erneut."});
+    const payload={...buildReport(input,crypto.randomUUID()),test:"false"};
+    const url=new URL(env.ZOHO_VERMOGENSCHECK_WEBHOOK_URL);
+    if(url.protocol!=="https:"||url.hostname!=="flow.zoho.eu") return reply(503,{ok:false});
+    const sent=await fetch(url,{method:"POST",headers:{"Content-Type":"application/json; charset=utf-8"},body:JSON.stringify(payload),redirect:"error",signal:AbortSignal.timeout(15000)});
+    if(!sent.ok) return reply(502,{ok:false,error:"Berichtsanforderung konnte nicht bestätigt werden."});
+    return reply(202,{ok:true,message:"Ihre Berichtsanforderung wurde entgegengenommen."});
+  }catch{return reply(503,{ok:false,error:"Dienst vorübergehend nicht verfügbar."});}
+}
+export function onRequestGet(){return reply(405,{ok:false});}

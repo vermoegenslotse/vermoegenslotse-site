@@ -5,6 +5,9 @@ import { evaluateProfile } from "../../public/vermcheck/vermcheck.js";
 const hosts = new Set(["xn--vermgenslotse-lmb.de","www.xn--vermgenslotse-lmb.de"]);
 const reply = (status, data) => new Response(JSON.stringify(data), {status,headers:{"Content-Type":"application/json; charset=utf-8","Cache-Control":"no-store"}});
 export async function onRequestPost({request,env}) {
+  const hostname = new URL(request.url).hostname;
+  const preview = !hosts.has(hostname);
+  if (preview && (!env.VERMOGENSCHECK_PREVIEW_HOST || hostname !== env.VERMOGENSCHECK_PREVIEW_HOST || !env.VERMOGENSCHECK_TEST_EMAIL)) return reply(403,{ok:false,error:"Vorschauversand nicht freigegeben."});
   const origin = request.headers.get("Origin");
   if (!origin || origin !== new URL(request.url).origin) return reply(403,{ok:false,error:"Anfrage nicht erlaubt."});
   if (!(request.headers.get("Content-Type")||"").toLowerCase().startsWith("application/json")) return reply(415,{ok:false});
@@ -30,9 +33,10 @@ export async function onRequestPost({request,env}) {
       input[field]=input[field].trim();
     }
     if(!input.vorname||!input.nachname||input.vorname.length>100||input.nachname.length>100||/[\x00-\x1f\x7f]/.test(input.vorname+input.nachname)||input.email.length>254||!/^[^\s@,;<>]+@[^\s@,;<>]+\.[^\s@,;<>]+$/.test(input.email)||!input.token||input.token.length>2048) return reply(400,{ok:false,error:"Bitte prüfen Sie Ihre Angaben."});
+    if(preview && input.email.toLowerCase() !== env.VERMOGENSCHECK_TEST_EMAIL.trim().toLowerCase()) return reply(403,{ok:false,error:"Nur die hinterlegte Testadresse ist zugelassen."});
     const verify=await fetch("https://challenges.cloudflare.com/turnstile/v0/siteverify",{method:"POST",body:new URLSearchParams({secret:env.TURNSTILE_SECRET_KEY,response:input.token}),signal:AbortSignal.timeout(10000)});
     const result=await verify.json();
-    if(!verify.ok||!result.success||!hosts.has(result.hostname)||result.action!=="vermoegensbericht") return reply(403,{ok:false,error:"Sicherheitsprüfung fehlgeschlagen. Bitte erneut versuchen."});
+    if(!verify.ok||!result.success||result.hostname!==hostname||result.action!=="vermoegensbericht") return reply(403,{ok:false,error:"Sicherheitsprüfung fehlgeschlagen. Bitte erneut versuchen."});
     if(!env.VERMOGENSCHECK_DB) return reply(503,{ok:false,error:"Berichtsversand noch nicht verfügbar."});
     const ip=request.headers.get("CF-Connecting-IP");
     if(!ip) return reply(503,{ok:false});

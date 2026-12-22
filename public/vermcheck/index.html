@@ -24,7 +24,7 @@
         <p class="eyebrow">Vermögenscheck</p>
         <h1>Passt Ihr Vermögen<br>zu Ihrem Leben?</h1>
         <p class="lead">14 Fragen helfen Ihnen dabei, Ihre Vermögensstruktur aus sieben Blickwinkeln zu betrachten und offene Handlungsfelder zu erkennen.</p>
-        <p class="privacy-note">Kostenfrei · Ohne Registrierung · Ihre Antworten bleiben in Ihrem Browser</p>
+        <p class="privacy-note">Kostenfrei · Ohne Registrierung · Ihre Antworten bleiben bis zur freiwilligen Berichtsanforderung in Ihrem Browser</p>
       </div>
       <aside class="intro-aside" aria-label="Was Sie erhalten">
         <h2>Ihre Auswertung</h2>
@@ -79,6 +79,23 @@
         <button class="secondary" id="edit" type="button">Antworten bearbeiten</button>
         <button class="secondary" id="reset" type="button">Neu starten</button>
       </div>
+      <section class="panel no-print" id="report-panel">
+        <h3>Ihr persönlicher Vermögensbericht</h3>
+        <p>Erhalten Sie Ihre ausführliche Auswertung mit konkreten Prüfpunkten und Anregungen für Ihre nächsten Schritte – kostenfrei als PDF per E-Mail.</p>
+        <button type="button" class="secondary" id="report-open">Bericht per E-Mail anfordern</button>
+        <form id="report-form" hidden>
+          <div class="report-fields">
+            <label>Vorname<input name="vorname" autocomplete="given-name" required maxlength="100"></label>
+            <label>Nachname<input name="nachname" autocomplete="family-name" required maxlength="100"></label>
+            <label>E-Mail-Adresse<input name="email" type="email" autocomplete="email" required maxlength="254"></label>
+          </div>
+          <p class="small">Für die Erstellung und Zusendung Ihres Berichts werden Ihre Kontaktdaten und Antworten übermittelt. Zur Missbrauchsvermeidung wird Cloudflare Turnstile eingesetzt. Weitere Informationen finden Sie in unserer <a href="/recht/datenschutz/">Datenschutzerklärung</a>.</p>
+          <div id="report-turnstile" data-sitekey="0x4AAAAAAG8ySDaeJgb1aAWf"></div>
+          <button type="submit" class="primary" id="report-submit" disabled>Persönlichen Vermögensbericht anfordern</button>
+          <p class="small">Kostenfrei und unverbindlich. Keine automatische Newsletter-Anmeldung.</p>
+        </form>
+        <p id="report-status" role="status" aria-live="polite"></p>
+      </section>
       <section class="contact-panel no-print">
         <div><h3>Sie möchten Ihre Ergebnisse gemeinsam einordnen?</h3><p>In einem freiwilligen Orientierungsgespräch können wir Ihre offenen Fragen besprechen. Ihre Antworten werden dabei nicht automatisch übermittelt.</p></div>
         <a class="primary" href="https://chgradt-gradt-consulting.zohobookings.eu/#/242656000000190002" target="_blank" rel="noopener noreferrer">Orientierungsgespräch buchen</a>

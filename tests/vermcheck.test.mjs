@@ -75,5 +75,6 @@ test("check uses only local assets and does not send responses or use persistent
   assert(!/fetch\(|XMLHttpRequest|sendBeacon|localStorage|sessionStorage|document\.cookie|WebSocket/.test(js));
   assert(html.includes('src="/vermcheck/vermcheck.js"'));
   assert(html.includes('id="print"'));
+  assert(!html.includes("Vorschau:")&&!html.includes("Persönlichen Vermögensbericht per E-Mail anfordern"));
   assert(!/zoholandingpage|14-Tage-Aktionsplan|Score 0/.test(html+js));
 });

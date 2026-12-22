@@ -5,7 +5,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
   <title>VermCheck – 9 Fragen, Score, Auswertung & 14-Tage-Plan</title>
-  <meta name="description" content="Interaktiver VermCheck mit Score 0–9: 9 Fragen, Auswertung, Handlungsfelder und 14-Tage-Aktionsplan. Ergebnis als PDF speichern oder per E-Mail anfordern (DOI)." />
+  <meta name="description" content="Interaktiver VermCheck mit Score 0–9: 9 Fragen, Auswertung, Handlungsfelder und 14-Tage-Aktionsplan. Auswertung und Aktionsplan direkt im Browser als PDF speichern." />
 
   <style>
     :root{
@@ -109,6 +109,7 @@
       box-shadow: 0 10px 22px rgba(239,130,22,.22);
     }
     .btn:hover{filter:brightness(.97)}
+  @media (max-width: 600px){.topbar{flex-wrap:wrap}.nav{justify-content:flex-start}.head{align-items:flex-start;flex-wrap:wrap}}
     .btn2{
       border:1px solid rgba(34,73,26,.22);
       background: rgba(34,73,26,.07);
@@ -197,6 +198,7 @@
       </div>
     </div>
     <div class="nav">
+      <a href="/vermoegenscheck/">Zurück zur Toolbox-Seite</a>
       <a href="#check">Check</a>
       <a href="#ergebnis">Auswertung</a>
       <a href="#plan">14-Tage-Plan</a>
@@ -208,7 +210,7 @@
 
   <!-- HERO -->
   <div class="panel hero">
-    <div class="kicker">✅ 9 Fragen · Score 0–9 · 2 PDFs (Auswertung & Plan) · auf Ihrer Domain</div>
+    <div class="kicker">9 Fragen · Score 0–9 · Auswertung & Aktionsplan als PDF</div>
     <h1>Die 7 blinden Flecken ab 300.000 €</h1>
     <p class="sub">
       30-Minuten-Übersichts-Check mit 9 Ja/Nein-Fragen. Danach erhalten Sie Ihre Auswertung, Handlungsfelder
@@ -224,7 +226,7 @@
         </p>
         <div class="btnrow">
           <a class="btn" href="#check">VermCheck starten</a>
-          <a class="btn btn2" href="https://chgradt-gradt-consulting.zohobookings.eu/#/242656000000190002" target="_blank" rel="noopener">
+          <a class="btn btn2" href="https://chgradt-gradt-consulting.zohobookings.eu/#/242656000000190002" target="_blank" rel="noopener noreferrer">
             20-Min-Check-up buchen
           </a>
           <span class="micro">Kein Produkt-Pitch. Fokus: Struktur & Umsetzung.</span>
@@ -234,8 +236,8 @@
       <div class="card">
         <div class="pill">Datenschutz</div>
         <p>
-          Dieser Check läuft vollständig im Browser. Ihre Antworten werden nicht gespeichert und nicht übertragen.
-          Nur wenn Sie aktiv „Ergebnis per E-Mail“ anfordern, wechseln Sie zu Zoho (Double-Opt-In).
+          Dieser Check läuft vollständig im Browser. Ihre Antworten werden nicht an uns oder Zoho übermittelt.
+          Auswertung und Aktionsplan können Sie direkt als PDF speichern. Nur bei freiwilliger Kontaktaufnahme oder Terminbuchung werden die von Ihnen dort angegebenen Daten verarbeitet. <a href="/recht/datenschutz/">Datenschutzhinweise</a>.
         </p>
       </div>
     </div>
@@ -271,7 +273,7 @@
   <div class="section panel" id="ergebnis">
     <div class="head">
       <h2>Ihre Auswertung</h2>
-      <div class="hint">Button erzeugt PDF nur für die Auswertung</div>
+      <div class="hint">Auswertung direkt als PDF speichern</div>
     </div>
     <div class="content" id="resultContent">
       <p class="micro">Bitte zuerst den Check durchführen. Ihre Auswertung erscheint automatisch.</p>
@@ -282,7 +284,7 @@
   <div class="section panel" id="plan">
     <div class="head">
       <h2>Ihr 14-Tage-Aktionsplan</h2>
-      <div class="hint">Button erzeugt PDF nur für den Plan</div>
+      <div class="hint">Aktionsplan direkt als PDF speichern</div>
     </div>
     <div class="content" id="planContent">
       <p class="micro">Der Plan erscheint nach Abschluss des Checks.</p>
@@ -293,7 +295,7 @@
   <div class="section panel" id="guide">
     <div class="head">
       <h2>Die 7 blinden Flecken</h2>
-      <div class="hint">Kurz erklärt → warum teuer → 3-Schritte-Fix :contentReference[oaicite:2]{index=2}</div>
+      <div class="hint">Kurz erklärt → warum teuer → 3-Schritte-Fix</div>
     </div>
     <div class="content">
       <div class="card">
@@ -305,7 +307,6 @@
           <li>Rebalancing-Regel (Termine + Trigger)</li>
           <li>Notfall- & Nachfolgemappe vollständig</li>
         </ul>
-        <p class="micro" style="margin-top:10px">Quelle/Struktur nach deiner Manus-Vorlage :contentReference[oaicite:3]{index=3}</p>
       </div>
 
       <!-- 1..7 als Details -->
@@ -375,7 +376,9 @@
   </div>
 
   <!-- MINI CASE -->
-  <h2>Kurzanleitung zur Depotoptimierung</h2>
+  <div class="section panel" id="minicase">
+    <div class="head">
+      <h2>Kurzanleitung zur Depotoptimierung</h2>
       <div class="hint">Struktur, Hebel und Umsetzung in der Praxis</div>
     </div>
     <div class="content">
@@ -384,7 +387,7 @@
         <ul class="list">
           <li><strong>Ausgangslage:</strong> 300.000 € investiert (privat 200k, vV-GmbH 100k)</li>
           <li><strong>Ziel:</strong> mehr Netto-Ertrag, weniger Komplexität, klare Regeln (Rebalancing, Cash-Puffer), Steuerlogik sauber nutzen</li>
-          <li><strong>Ergebnis-Idee:</strong> 1-Seiten-Policy + Kosten runter + Steuerhebel + Prozessroutinen :contentReference[oaicite:5]{index=5}</li>
+          <li><strong>Ergebnis-Idee:</strong> 1-Seiten-Policy + Kosten runter + Steuerhebel + Prozessroutinen</li>
         </ul>
       </div>
 
@@ -395,7 +398,7 @@
           <li>GmbH: Mix ohne schriftliche Policy</li>
           <li>All-in-Kosten ca. 1,0–1,2% p.a.</li>
           <li>Freistellungsaufträge schlecht verteilt; Teilfreistellungen nicht bewusst genutzt</li>
-          <li>Kein Cash-Puffer → Vorabpauschale „kommt aus dem Nichts“ :contentReference[oaicite:6]{index=6}</li>
+          <li>Kein Cash-Puffer → Vorabpauschale „kommt aus dem Nichts“</li>
         </ul>
       </details>
 
@@ -406,7 +409,7 @@
           <li><strong>GmbH (100k):</strong> 100k Welt-Aktien-ETF (Teilfreistellung nutzen; jährliches Review mit StB)</li>
           <li><strong>Kosten-Ziel:</strong> 0,2–0,3% p.a.</li>
           <li><strong>Prozess:</strong> Rebalancing ±5% halbjährlich + 5-Punkte-Produktfilter</li>
-          <li><strong>Risiko:</strong> keine Einzelposition >10%, global diversifiziert :contentReference[oaicite:7]{index=7}</li>
+          <li><strong>Risiko:</strong> keine Einzelposition >10%, global diversifiziert</li>
         </ul>
       </details>
 
@@ -416,7 +419,7 @@
           <li>Kosten senken (Delta) ~0,80%</li>
           <li>Steuern optimieren ~0,15%</li>
           <li>Strukturhebel ~0,05%</li>
-          <li><strong>Gesamt-Mehrwert p.a. ~+1,00%</strong> (Orientierung) :contentReference[oaicite:8]{index=8}</li>
+          <li><strong>Gesamt-Mehrwert p.a. ~+1,00%</strong> (Orientierung)</li>
         </ul>
       </details>
     </div>
@@ -426,24 +429,24 @@
   <div class="section panel" id="cta">
     <div class="head">
       <h2>Nächster Schritt</h2>
-      <div class="hint">DOI oder Termin</div>
+      <div class="hint">Freiwillige Kontaktaufnahme</div>
     </div>
     <div class="content">
       <div class="cols">
         <div class="card">
-          <h3>Ergebnis per E-Mail erhalten (Double-Opt-In)</h3>
-          <p>Optional: Versand über Zoho (DOI). Ideal, wenn Sie den Guide zusätzlich erhalten möchten.</p>
+          <h3>Fragen zu Ihrer Auswertung?</h3>
+          <p>Wenn Sie Ihre Ergebnisse persönlich besprechen möchten, können Sie uns freiwillig eine Nachricht senden. Ihre Antworten werden nicht automatisch mitgesendet.</p>
           <div class="actions">
-            <a class="btn" href="https://vermcheck.zoholandingpage.eu/7-blinde-flecken/" target="_blank" rel="noopener">Ergebnis per E-Mail anfordern</a>
+            <a class="btn" href="/kontakt/">Kontakt aufnehmen</a>
           </div>
-          <p class="small">Hinweis: E-Mail-Versand/DOI/Automation werden in Zoho gesteuert.</p>
+          <p class="small">Die beiden PDFs können Sie zuvor ohne E-Mail-Adresse direkt im Browser speichern.</p>
         </div>
 
         <div class="card">
           <h3>20-Min-Vermögens-Check-up</h3>
           <p>Wenn Sie 2–4 Optimierungsfelder sehen: Priorisieren wir die nächsten 30–60 Tage – klar, pragmatisch, ohne Produkt-Pitch.</p>
           <div class="actions">
-            <a class="btn btn2" href="https://chgradt-gradt-consulting.zohobookings.eu/#/242656000000190002" target="_blank" rel="noopener">Termin buchen</a>
+            <a class="btn btn2" href="https://chgradt-gradt-consulting.zohobookings.eu/#/242656000000190002" target="_blank" rel="noopener noreferrer">Termin buchen</a>
             <button class="abtn" id="resetBtn" type="button">Check zurücksetzen</button>
           </div>
         </div>
@@ -454,8 +457,8 @@
   <footer>
     <div>© <span id="y"></span> Christian Gradt Consulting</div>
     <div>
-      <a href="https://vermögenslotse.de/impressum/" style="text-decoration:none;">Impressum</a> ·
-      <a href="https://vermögenslotse.de/datenschutz/" style="text-decoration:none;">Datenschutz</a> ·
+      <a href="/recht/impressum/" style="text-decoration:none;">Impressum</a> ·
+      <a href="/recht/datenschutz/" style="text-decoration:none;">Datenschutz</a> ·
       <a href="mailto:ch.gradt@gradt-consulting.de" style="text-decoration:none;">Kontakt</a>
     </div>
   </footer>
@@ -469,7 +472,7 @@
     accent:  "#618636",
     orange:  "#ef8216",
     beige:   "#f4f4f4",
-    logoUrl: "https://vermögens-check.vermögenslotse.de/logo-cgc.png"
+    logoUrl: new URL("/images/vermoegenslotse-logo.png", window.location.origin).href
   };
 
   const CONTACT = {
@@ -633,8 +636,8 @@
           <p class="micro">Handlungsfelder (Nein-Antworten):</p>
 <p class="mono"><strong>Handlungsfeld ${escapeHtml(bsNosText)}</strong></p>
           <div class="actions">
-            <button class="abtn" id="pdfEvalBtn" type="button">PDF Auswertung</button>
-            <a class="btn btn2" href="https://chgradt-gradt-consulting.zohobookings.eu/#/242656000000190002" target="_blank" rel="noopener">20-Min-Check-up</a>
+            <button class="abtn" id="pdfEvalBtn" type="button">Auswertung als PDF speichern</button>
+            <a class="btn btn2" href="https://chgradt-gradt-consulting.zohobookings.eu/#/242656000000190002" target="_blank" rel="noopener noreferrer">20-Min-Check-up</a>
           </div>
         </div>
 
@@ -647,7 +650,7 @@
           </ul>
           <div class="actions">
             <a class="btn" href="#plan">Zum 14-Tage-Plan</a>
-            <a class="btn btn2" href="https://vermcheck.zoholandingpage.eu/7-blinde-flecken/" target="_blank" rel="noopener">Ergebnis per E-Mail</a>
+            <a class="btn btn2" href="#cta">Kontakt (freiwillig)</a>
           </div>
         </div>
       </div>
@@ -731,10 +734,10 @@
 
       <div class="card" style="margin-top:14px">
         <div class="pill">Download</div>
-        <p class="micro">Hier kannst Du den Plan separat als PDF speichern.</p>
+        <p class="micro">Hier können Sie den Plan separat als PDF speichern.</p>
         <div class="actions">
-          <button class="abtn" id="pdfPlanBtn" type="button">PDF 14-Tage-Plan</button>
-          <a class="btn btn2" href="https://chgradt-gradt-consulting.zohobookings.eu/#/242656000000190002" target="_blank" rel="noopener">Termin buchen</a>
+          <button class="abtn" id="pdfPlanBtn" type="button">Aktionsplan als PDF speichern</button>
+          <a class="btn btn2" href="https://chgradt-gradt-consulting.zohobookings.eu/#/242656000000190002" target="_blank" rel="noopener noreferrer">Termin buchen</a>
         </div>
       </div>
     `;
@@ -743,6 +746,7 @@
   function next(){
     const answeredCount = answers.filter(v => v !== null).length;
     if(answeredCount === questions.length){
+      renderQuestion();
       renderResults();
       document.getElementById("ergebnis").scrollIntoView({behavior:"smooth", block:"start"});
       return;
@@ -947,6 +951,10 @@
       return;
     }
     const w = window.open("", "_blank");
+    if (!w) {
+      alert("Bitte erlauben Sie Pop-ups für diese Website, um das PDF zu speichern.");
+      return;
+    }
     w.document.open();
     w.document.write(html);
     w.document.close();

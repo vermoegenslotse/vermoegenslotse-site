@@ -360,5 +360,52 @@ if (typeof document !== "undefined" && document.getElementById("question-form"))
   byId("print").addEventListener("click",()=>window.print());
 
 
+
+  const reportForm=byId("report-form");
+  if(reportForm){
+    const open=byId("report-open"), submit=byId("report-submit"), status=byId("report-status"), target=byId("report-turnstile");
+    let widget=null, token="", busy=false, loading=false, accepted=false;
+    const sync=()=>{submit.disabled=busy||accepted||!token;byId("edit").disabled=busy;byId("reset").disabled=busy;};
+    const say=message=>{status.textContent=message;};
+    const clear=()=>{token="";sync();};
+    function mount(){
+      if(widget!==null)return;
+      widget=window.turnstile.render(target,{sitekey:target.dataset.sitekey,action:"vermoegensbericht",callback:value=>{token=value;sync();say("");},"expired-callback":()=>{clear();say("Sicherheitsprüfung abgelaufen. Bitte erneut bestätigen.");},"error-callback":()=>{clear();say("Sicherheitsprüfung derzeit nicht verfügbar.");}});
+    }
+    open.addEventListener("click",()=>{
+      reportForm.hidden=false;open.hidden=true;
+      if(window.turnstile){try{mount();}catch{say("Sicherheitsprüfung konnte nicht gestartet werden.");open.hidden=false;}return;}
+      if(loading)return;
+      loading=true;
+      const script=document.createElement("script");
+      script.src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit";
+      script.async=true;
+      script.onload=()=>{loading=false;try{mount();}catch{say("Sicherheitsprüfung konnte nicht gestartet werden.");open.hidden=false;}};
+      script.onerror=()=>{loading=false;script.remove();say("Sicherheitsprüfung konnte nicht geladen werden. Bitte erneut versuchen.");open.hidden=false;};
+      document.head.append(script);
+    });
+    function resetReport(){
+      reportForm.reset();reportForm.hidden=true;open.hidden=false;accepted=false;clear();say("");
+      if(widget!==null){window.turnstile.remove(widget);widget=null;}
+    }
+    byId("edit").addEventListener("click",resetReport);
+    byId("reset").addEventListener("click",resetReport);
+    reportForm.addEventListener("submit",async event=>{
+      event.preventDefault();
+      if(busy||accepted||!token||!evaluateProfile(answers)||!reportForm.reportValidity())return;
+      const data=new FormData(reportForm);
+      const payload={answers:[...answers],vorname:String(data.get("vorname")).trim(),nachname:String(data.get("nachname")).trim(),email:String(data.get("email")).trim(),token};
+      if(!payload.vorname||!payload.nachname){say("Bitte geben Sie Ihren Vor- und Nachnamen ein.");return;}
+      busy=true;sync();say("Ihre Berichtsanforderung wird übermittelt …");
+      try{
+        const response=await fetch("/api/vermoegensbericht",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(payload),signal:AbortSignal.timeout(30000)});
+        const body=await response.json();
+        if(response.status===202&&body.ok===true){accepted=true;reportForm.reset();reportForm.hidden=true;say("Ihre Berichtsanforderung wurde entgegengenommen. Bitte prüfen Sie in Kürze Ihren Posteingang und gegebenenfalls den Spam-Ordner.");}
+        else say(body.error||"Die Anforderung konnte nicht bestätigt werden. Bitte versuchen Sie es später erneut.");
+      }catch{say("Die Anforderung konnte nicht bestätigt werden. Bitte prüfen Sie zunächst Ihren Posteingang, bevor Sie es erneut versuchen.");}
+      finally{busy=false;clear();if(widget!==null){if(accepted){window.turnstile.remove(widget);widget=null;}else window.turnstile.reset(widget);}}
+    });
+  }
+
   renderQuestion();
 }

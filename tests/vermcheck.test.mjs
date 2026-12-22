@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { QUESTIONS, DIMENSIONS, OPTIONS, evaluateProfile } from "../public/vermcheck/vermcheck.js";
+import { QUESTIONS, DIMENSIONS, OPTIONS, optionsForQuestion, isAllowedAnswer, evaluateProfile } from "../public/vermcheck/vermcheck.js";
 
 const fill = v=>QUESTIONS.map(()=>v);
 test("exactly 14 unique questions and seven nonempty dimensions",()=>{
@@ -16,9 +16,10 @@ test("incomplete or invalid answers cannot produce a report",()=>{
 test("every possible answer combination within each dimension has the correct status without compensation",()=>{
   for(const d of DIMENSIONS){
     const indices=QUESTIONS.map((q,i)=>q.dimension===d.id?i:-1).filter(i=>i>=0);
-    for(let n=0;n<5**indices.length;n++){
+    const combinations=indices.reduce((total,i)=>total*optionsForQuestion(QUESTIONS[i]).length,1);
+    for(let n=0;n<combinations;n++){
       const answers=fill("yes");let x=n;
-      const values=indices.map(i=>{const value=OPTIONS[x%5].value;x=Math.floor(x/5);answers[i]=value;return value;});
+      const values=indices.map(i=>{const choices=optionsForQuestion(QUESTIONS[i]);const value=choices[x%choices.length].value;x=Math.floor(x/choices.length);answers[i]=value;return value;});
       const report=evaluateProfile(answers);
       const group=report.profile.find(g=>g.id===d.id);
       const expected=values.every(v=>v==="na")?"na":values.some(v=>v==="no"||v==="unknown")?"open":values.includes("partial")?"partial":"clear";
@@ -38,11 +39,24 @@ test("one critical unknown remains visible even when all other questions are yes
   assert.equal(report.actions.length,1);
   assert.equal(report.actions[0].actions[0].id,4);
 });
-test("all not applicable is not a positive assessment",()=>{
-  const r=evaluateProfile(fill("na"));
-  assert.equal(r.applicableCount,0);
-  assert(r.profile.every(d=>d.status==="na"));
+test("not applicable never counts as positive and only permitted questions accept it",()=>{
+  assert.equal(evaluateProfile(fill("na")),null);
+  const a=fill("yes"); for(const q of QUESTIONS.filter(q=>q.notApplicable)) a[q.id-1]="na";
+  const r=evaluateProfile(a);
+  assert.equal(r.applicableCount,11);
+  assert.equal(r.profile.find(d=>d.id==="risk").status,"na");
+  assert(r.profile.filter(d=>d.id!=="risk").every(d=>d.status==="clear"));
   assert.equal(r.actions.length,0);
+  a[7]="na";assert.equal(evaluateProfile(a),null);
+});
+test("all questions include three concrete prompts and only targeted not-applicable choices",()=>{
+  assert(QUESTIONS.every(q=>q.criteria.length>=2&&q.criteria.length<=4&&q.criteria.every(p=>p.trim().length>20)));
+  for(const q of QUESTIONS){
+    assert.equal(optionsForQuestion(q).some(o=>o.value==="na"),Boolean(q.notApplicable));
+    assert.equal(isAllowedAnswer(q,"na"),Boolean(q.notApplicable));
+    assert.equal(optionsForQuestion(q).length,q.notApplicable?5:4);
+  }
+  assert(QUESTIONS[2].hint.includes("50.000 €")&&QUESTIONS[2].hint.includes("100.000 €"));
 });
 test("all yes means no identified gaps but not an overall score",()=>{
   const r=evaluateProfile(fill("yes"));

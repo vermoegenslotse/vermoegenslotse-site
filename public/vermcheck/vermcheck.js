@@ -53,107 +53,180 @@ export const QUESTIONS = [
   {
     "id": 1,
     "dimension": "goals",
-    "text": "Wissen Sie konkret, welche persönlichen und finanziellen Ziele Sie mit Ihrem Vermögen erreichen möchten?",
-    "hint": "Zum Beispiel finanzielle Unabhängigkeit, Ruhestand, ein Immobilienvorhaben, Unterstützung Ihrer Familie oder Vermögensübertragung.",
-    "action": "Notieren Sie Ihre wichtigsten Ziele und unterscheiden Sie unverzichtbare von optionalen Zielen."
+    "text": "Haben Sie konkrete Ziele für Ihr Vermögen definiert?",
+    "hint": "",
+    "action": "Notieren Sie Ihre wichtigsten Ziele und unterscheiden Sie unverzichtbare von optionalen Zielen.",
+    "criteria": [
+      "Welche Ziele sollen Ihr Vermögen erfüllen – etwa Ruhestand, Unabhängigkeit, eine Immobilie oder Unterstützung Ihrer Familie?",
+      "Können Sie den benötigten Kapitalbedarf zumindest grob einschätzen?",
+      "Haben Sie festgelegt, welche Ziele Vorrang haben, wenn nicht alle gleichzeitig erreichbar sind?"
+    ]
   },
   {
     "id": 2,
     "dimension": "goals",
     "text": "Haben Sie festgelegt, wann Sie welche Teile Ihres Vermögens voraussichtlich benötigen?",
-    "hint": "Denken Sie auch an unterschiedliche Zeithorizonte, nicht nur an einen einzigen Anlagezeitraum.",
-    "action": "Ordnen Sie jedem Ziel einen voraussichtlichen Zeitpunkt und – soweit möglich – einen Kapitalbedarf zu."
+    "hint": "",
+    "action": "Ordnen Sie jedem Ziel einen voraussichtlichen Zeitpunkt und – soweit möglich – einen Kapitalbedarf zu.",
+    "criteria": [
+      "Welche Beträge benötigen Sie kurzfristig, beispielsweise für absehbare größere Ausgaben?",
+      "Welche Ziele liegen in einigen Jahren oder erst im Ruhestand?",
+      "Können die dafür vorgesehenen Mittel zum jeweiligen Zeitpunkt verfügbar sein, selbst wenn Märkte ungünstig stehen?"
+    ]
   },
   {
     "id": 3,
     "dimension": "risk",
-    "text": "Wissen Sie, welche vorübergehenden Wertverluste Sie persönlich akzeptieren können, ohne Ihre Strategie infrage zu stellen?",
-    "hint": "Es geht um Ihr persönliches Empfinden und Ihre Reaktion auf Schwankungen, nicht um eine theoretische Risikoklasse.",
-    "action": "Halten Sie fest, welche Schwankungen Sie persönlich aushalten können und wie Sie in einer Krisenphase reagieren würden."
+    "text": "Kennen Sie Ihre persönliche Risikobereitschaft?",
+    "hint": "Beispiel: Bei einem angelegten Vermögen von 250.000 € entsprechen 20 % Verlust 50.000 € und 40 % Verlust 100.000 €. Es handelt sich um fiktive Szenarien, nicht um eine Prognose.",
+    "action": "Halten Sie fest, welche Schwankungen Sie persönlich aushalten können und wie Sie in einer Krisenphase reagieren würden.",
+    "criteria": [
+      "Bei welchem vorübergehenden Wertverlust würden Sie unruhig oder Ihre Strategie ändern?",
+      "Wie würden Sie reagieren, wenn die Erholung mehrere Jahre dauert oder ausbleibt?",
+      "Haben Sie Ihr Verhalten bei starken Schwankungen schon einmal bewusst reflektiert?"
+    ],
+    "notApplicable": "Nur wenn Sie kein Vermögen mit relevanten Wertschwankungen halten oder planen."
   },
   {
     "id": 4,
     "dimension": "risk",
-    "text": "Haben Sie geprüft, welche finanziellen Verluste Sie verkraften können, ohne Ihre Lebensplanung zu gefährden?",
-    "hint": "Betrachten Sie Verpflichtungen, Einkommen, Reserven und den Zeitpunkt, zu dem Kapital benötigt wird.",
-    "action": "Prüfen Sie anhand Ihrer geplanten Ausgaben und Reserven, welche Folgen ein erheblicher Wertverlust für Ihre Ziele hätte."
+    "text": "Haben Sie geprüft, welche finanziellen Verluste Sie wirtschaftlich verkraften können, ohne Ihre Lebensplanung zu gefährden?",
+    "hint": "Es geht um Ihre wirtschaftliche Tragfähigkeit, unabhängig davon, wie Sie sich bei Verlusten fühlen.",
+    "action": "Prüfen Sie anhand Ihrer geplanten Ausgaben und Reserven, welche Folgen ein erheblicher Wertverlust für Ihre Ziele hätte.",
+    "criteria": [
+      "Könnten Sie Ihre laufenden Ausgaben und finanziellen Verpflichtungen auch nach einem erheblichen Wertverlust erfüllen?",
+      "Müssten Sie geplante Ausgaben, den Ruhestand oder andere unverzichtbare Ziele verschieben?",
+      "Wissen Sie, welcher Teil des Vermögens solche Verluste tragen könnte, ohne dass Sie ihn zu einem ungünstigen Zeitpunkt benötigen?"
+    ],
+    "notApplicable": "Nur wenn für Sie kein relevanter Verlust von angelegtem Vermögen zu betrachten ist."
   },
   {
     "id": 5,
     "dimension": "risk",
-    "text": "Wissen Sie, ob Ihre Renditeerwartungen mit Ihrer Risikobereitschaft, Ihrer Verlusttragfähigkeit und Ihren Zielen vereinbar sind?",
-    "hint": "Eine gewünschte Rendite ist nicht automatisch erreichbar oder mit dem tragbaren Risiko vereinbar.",
-    "action": "Stellen Sie Renditebedarf, Zeithorizont und tragbare Verluste gegenüber; klären Sie mögliche Zielkonflikte."
+    "text": "Haben Sie geprüft, ob Ihre Renditeerwartungen mit Ihrer Risikobereitschaft, Verlusttragfähigkeit und Ihren Zielen vereinbar sind?",
+    "hint": "Eine gewünschte Rendite ist nicht garantiert; ein Zahlenziel allein zeigt noch nicht, ob es zur Vermögensstruktur passt.",
+    "action": "Stellen Sie Renditebedarf, Zeithorizont und tragbare Verluste gegenüber; klären Sie mögliche Zielkonflikte.",
+    "criteria": [
+      "Wissen Sie, wie viel Ertrag oder Wertentwicklung für Ihre Ziele überhaupt erforderlich ist?",
+      "Berücksichtigen Sie Kosten, Steuern, Kaufkraft und den Zeithorizont bei Ihrer Erwartung?",
+      "Haben Sie sich mit dem Zielkonflikt zwischen gewünschter Rendite, Sicherheit und Verfügbarkeit auseinandergesetzt?"
+    ],
+    "notApplicable": "Nur wenn Sie derzeit weder einen Renditebedarf noch eine renditeorientierte Vermögensanlage haben oder planen."
   },
   {
     "id": 6,
     "dimension": "structure",
-    "text": "Verfügen Sie über einen Überblick über Ihr gesamtes Vermögen einschließlich Immobilien, Vorsorge, Unternehmenswerten und Verbindlichkeiten?",
-    "hint": "Berücksichtigen Sie auch nicht börsennotiertes, gebundenes und betriebliches Vermögen, soweit vorhanden.",
-    "action": "Erstellen oder aktualisieren Sie eine Übersicht über Vermögenswerte, Verbindlichkeiten, Verfügbarkeit und Vorsorgeansprüche."
+    "text": "Verfügen Sie über einen Gesamtüberblick über Ihr Vermögen und Ihre Verbindlichkeiten?",
+    "hint": "",
+    "action": "Erstellen oder aktualisieren Sie eine Übersicht über Vermögenswerte, Verbindlichkeiten, Verfügbarkeit und Vorsorgeansprüche.",
+    "criteria": [
+      "Kennen Sie den ungefähren Wert Ihrer Geldanlagen, Immobilien, Vorsorgeansprüche und Unternehmensbeteiligungen, soweit vorhanden?",
+      "Sind Darlehen, sonstige Verpflichtungen und mögliche gebundene Vermögenswerte erfasst?",
+      "Können Sie unterscheiden, welche Werte kurzfristig verfügbar und welche langfristig gebunden sind?"
+    ]
   },
   {
     "id": 7,
     "dimension": "structure",
-    "text": "Haben Sie jedem wesentlichen Vermögensbestandteil eine konkrete Aufgabe zugeordnet?",
-    "hint": "Beispielsweise Liquidität, langfristiger Aufbau, laufende Erträge, Altersvorsorge oder Versorgung von Angehörigen.",
-    "action": "Beschreiben Sie für Ihre wesentlichen Vermögensbestandteile Zweck, Zeithorizont und Verfügbarkeit."
+    "text": "Haben Ihre wesentlichen Vermögensbestandteile jeweils eine klar definierte Aufgabe?",
+    "hint": "",
+    "action": "Beschreiben Sie für Ihre wesentlichen Vermögensbestandteile Zweck, Zeithorizont und Verfügbarkeit.",
+    "criteria": [
+      "Welche Mittel dienen Rücklagen, kurzfristigen Ausgaben oder laufendem Einkommen?",
+      "Welche Bestandteile sind für langfristigen Aufbau, Versorgung oder Vermögensübertragung vorgesehen?",
+      "Wissen Sie, ob verschiedene Bestandteile dieselbe Aufgabe erfüllen oder wichtige Aufgaben noch ungedeckt sind?"
+    ]
   },
   {
     "id": 8,
     "dimension": "cash",
-    "text": "Sind ausreichende liquide Mittel für unvorhergesehene und geplante Ausgaben verfügbar?",
-    "hint": "Denken Sie neben laufenden Verpflichtungen auch an größere Ausgaben und mögliche Einkommensausfälle.",
-    "action": "Stellen Sie absehbare Ausgaben und unerwartete Belastungen den verfügbaren liquiden Mitteln gegenüber."
+    "text": "Haben Sie geprüft, ob Ihre verfügbaren liquiden Mittel für geplante und ungeplante Ausgaben genügen?",
+    "hint": "Es gibt keine für alle passende Reservehöhe; entscheidend sind Ihre Ausgaben, Verpflichtungen und Einnahmen.",
+    "action": "Stellen Sie absehbare Ausgaben und unerwartete Belastungen den verfügbaren liquiden Mitteln gegenüber.",
+    "criteria": [
+      "Welche größeren Ausgaben erwarten Sie in den kommenden Monaten oder Jahren?",
+      "Welche Mittel stehen Ihnen bei einem unerwarteten Einkommensausfall oder einer größeren Reparatur tatsächlich zur Verfügung?",
+      "Wären diese Mittel ohne Kreditaufnahme oder Veräußerung langfristiger Anlagen erreichbar?"
+    ]
   },
   {
     "id": 9,
     "dimension": "cash",
     "text": "Kennen Sie Ihren heutigen und voraussichtlichen zukünftigen Einnahmen- und Ausgabenbedarf?",
-    "hint": "Beziehen Sie insbesondere Veränderungen im Ruhestand oder im Unternehmen ein, soweit diese relevant sind.",
-    "action": "Erstellen Sie eine einfache Übersicht über regelmäßige Einnahmen, Ausgaben und mögliche Veränderungen."
+    "hint": "",
+    "action": "Erstellen Sie eine einfache Übersicht über regelmäßige Einnahmen, Ausgaben und mögliche Veränderungen.",
+    "criteria": [
+      "Kennen Sie Ihre regelmäßigen Einnahmen und Ausgaben einschließlich Verpflichtungen?",
+      "Haben Sie berücksichtigt, wie sich diese beim Ruhestand, bei einem beruflichen Wechsel oder im Unternehmen verändern könnten?",
+      "Wissen Sie, ob und wann Ihr Vermögen eine mögliche Einkommenslücke ausgleichen soll?"
+    ]
   },
   {
     "id": 10,
     "dimension": "structure",
-    "text": "Haben Sie wesentliche Abhängigkeiten und Klumpenrisiken in Ihrem Gesamtvermögen erkannt?",
-    "hint": "Zum Beispiel eine große Immobilie, ein Unternehmen, einzelne Wertpapiere oder die Abhängigkeit vom selben Einkommensstrom.",
-    "action": "Identifizieren Sie wesentliche Vermögenspositionen und gemeinsame Abhängigkeiten; prüfen Sie, welche Folgen ein Ausfall hätte."
+    "text": "Haben Sie mögliche Abhängigkeiten und Konzentrationsrisiken in Ihrem Gesamtvermögen geprüft?",
+    "hint": "",
+    "action": "Identifizieren Sie wesentliche Vermögenspositionen und gemeinsame Abhängigkeiten; prüfen Sie, welche Folgen ein Ausfall hätte.",
+    "criteria": [
+      "Welcher wesentliche Anteil ist beispielsweise von einer Immobilie, einem Unternehmen, einer Branche oder einer Region abhängig?",
+      "Sind Einkommen und Vermögen möglicherweise an dieselbe wirtschaftliche Entwicklung gekoppelt?",
+      "Haben Sie betrachtet, wie sich ein Ausfall oder eine längere Schwäche dieser Position auf das Gesamtvermögen auswirken könnte?"
+    ]
   },
   {
     "id": 11,
     "dimension": "protection",
-    "text": "Ist Ihr Vermögen ausreichend gegen existenzielle persönliche und gegebenenfalls betriebliche Risiken abgesichert?",
-    "hint": "Denken Sie etwa an längerfristigen Einkommensausfall, Haftung oder den Ausfall einer für den Betrieb wichtigen Person.",
-    "action": "Erfassen Sie wesentliche existenzielle Risiken und prüfen Sie, welche Schutzmaßnahmen bereits bestehen und wo fachliche Klärung nötig ist."
+    "text": "Haben Sie Ihre existenziellen Risiken und die vorhandene Absicherung überprüft?",
+    "hint": "",
+    "action": "Erfassen Sie wesentliche existenzielle Risiken und prüfen Sie, welche Schutzmaßnahmen bereits bestehen und wo fachliche Klärung nötig ist.",
+    "criteria": [
+      "Welche Folgen hätte ein längerer Ausfall wesentlicher Einkünfte oder eine erhebliche Haftungsverpflichtung?",
+      "Sind Angehörige oder gegebenenfalls das Unternehmen von Ihnen wirtschaftlich abhängig?",
+      "Wissen Sie, welche Maßnahmen oder Absicherungen bereits bestehen, wo Lücken vorliegen und wann diese zuletzt geprüft wurden?"
+    ]
   },
   {
     "id": 12,
     "dimension": "succession",
-    "text": "Sind Ihre Angehörigen im Notfall handlungsfähig und sind Ihre Nachfolgewünsche geregelt?",
-    "hint": "Zum Beispiel Zuständigkeiten, Vollmachten, Zugang zu Unterlagen und die gewünschten Regelungen für die Vermögensübertragung.",
-    "action": "Prüfen Sie die vorhandenen Notfallunterlagen und Nachfolgewünsche; lassen Sie rechtliche Fragen fachkundig klären."
+    "text": "Sind Ihre Notfallregelungen und Wünsche zur Vermögensnachfolge geklärt?",
+    "hint": "Die tatsächliche rechtliche Wirksamkeit von Vollmachten oder Nachfolgeregelungen kann dieser Check nicht beurteilen.",
+    "action": "Prüfen Sie die vorhandenen Notfallunterlagen und Nachfolgewünsche; lassen Sie rechtliche Fragen fachkundig klären.",
+    "criteria": [
+      "Wer könnte im Notfall Entscheidungen treffen und weiß, wo wichtige Unterlagen zu finden sind?",
+      "Haben Sie geklärt, ob und welche Vollmachten oder anderen Regelungen Sie benötigen?",
+      "Sind Ihre Wünsche zur Weitergabe von Vermögen nachvollziehbar festgehalten und bei Bedarf fachkundig geprüft?"
+    ]
   },
   {
     "id": 13,
     "dimension": "rules",
     "text": "Verfügen Sie über nachvollziehbare Regeln für Entscheidungen über Ihr Vermögen?",
-    "hint": "Zum Beispiel Zuständigkeiten, Prüfkriterien, Anlässe und Grenzen für Veränderungen der Vermögensstruktur.",
-    "action": "Notieren Sie, welche Kriterien Sie bei Vermögensentscheidungen anwenden und wann Sie eine Überprüfung auslösen."
+    "hint": "",
+    "action": "Notieren Sie, welche Kriterien Sie bei Vermögensentscheidungen anwenden und wann Sie eine Überprüfung auslösen.",
+    "criteria": [
+      "Wissen Sie, unter welchen Voraussetzungen Sie Ihre Vermögensstruktur verändern würden?",
+      "Sind Kriterien wie Ziele, Verfügbarkeit, Risiken und Kosten festgelegt?",
+      "Haben Sie einen Umgang mit größeren Wertveränderungen oder impulsiven Entscheidungen definiert?"
+    ]
   },
   {
     "id": 14,
     "dimension": "rules",
-    "text": "Überprüfen Sie regelmäßig, ob Ihre Vermögensstruktur noch zu Ihrer Lebenssituation und Ihren Zielen passt?",
-    "hint": "Wesentliche Veränderungen wie Ruhestand, Familienereignisse oder Veränderungen im Unternehmen können eine neue Einordnung erfordern.",
-    "action": "Legen Sie einen regelmäßigen Prüftermin und wichtige Ereignisse fest, die eine erneute Bestandsaufnahme auslösen."
+    "text": "Überprüfen Sie regelmäßig, ob Ihre Vermögensstruktur noch zu Ihrem Leben passt?",
+    "hint": "",
+    "action": "Legen Sie einen regelmäßigen Prüftermin und wichtige Ereignisse fest, die eine erneute Bestandsaufnahme auslösen.",
+    "criteria": [
+      "Gibt es einen festen Termin für Ihre Bestandsaufnahme?",
+      "Haben Sie Veränderungen wie Ruhestand, Familienereignisse oder berufliche Veränderungen als Prüfanlässe festgelegt?",
+      "Vergleichen Sie dabei die tatsächliche Struktur mit Ihren Zielen, Verpflichtungen und bisherigen Entscheidungsregeln?"
+    ]
   }
 ];
 export const OPTIONS = [
-  {value:"yes",label:"Ja, klar geregelt",description:"Nachvollziehbar und regelmäßig überprüft."},
-  {value:"partial",label:"Teilweise",description:"Grundsätzlich vorhanden, aber nicht vollständig geklärt."},
-  {value:"no",label:"Nein, bisher nicht",description:"Es besteht konkreter Klärungsbedarf."},
-  {value:"unknown",label:"Kann ich nicht beurteilen",description:"Mir fehlen Informationen oder eine sichere Einschätzung."},
+  {value:"yes",label:"Ja, die wesentlichen Punkte sind geklärt",description:"Ich kann meine Einschätzung anhand der Prüfpunkte nachvollziehbar begründen."},
+  {value:"partial",label:"Teilweise, einzelne Punkte sind offen",description:"Wesentliche Grundlagen sind vorhanden, einzelne Fragen bleiben aber offen."},
+  {value:"no",label:"Nein, bisher nicht ausreichend geklärt",description:"Mit den wesentlichen Punkten habe ich mich noch nicht ausreichend beschäftigt."},
+  {value:"unknown",label:"Das kann ich derzeit nicht beurteilen",description:"Mir fehlen Informationen oder eine sichere Einschätzung."},
   {value:"na",label:"Trifft auf mich nicht zu",description:"Dieses Thema ist für meine Situation nicht relevant."}
 ];
 export const STATUS = {
@@ -163,9 +236,16 @@ export const STATUS = {
   na:"Nicht bewertet"
 };
 const allowed = new Set(OPTIONS.map(o => o.value));
+export function optionsForQuestion(question) {
+  return OPTIONS.filter(o=>o.value!=="na"||Boolean(question.notApplicable))
+    .map(o=>o.value==="na"?{...o,description:question.notApplicable}:o);
+}
+export function isAllowedAnswer(question, answer) {
+  return allowed.has(answer)&&(answer!=="na"||Boolean(question.notApplicable));
+}
 
 export function evaluateProfile(answers) {
-  if (!Array.isArray(answers) || answers.length !== QUESTIONS.length || QUESTIONS.some((_,i)=>!allowed.has(answers[i]))) return null;
+  if (!Array.isArray(answers) || answers.length !== QUESTIONS.length || QUESTIONS.some((q,i)=>!isAllowedAnswer(q,answers[i]))) return null;
   const profile = DIMENSIONS.map(dimension => {
     const items = QUESTIONS.filter(q=>q.dimension===dimension.id).map(q=>({...q,answer:answers[q.id-1]}));
     const applicable = items.filter(q=>q.answer!=="na");
@@ -203,9 +283,11 @@ if (typeof document !== "undefined" && document.getElementById("question-form"))
     const q=QUESTIONS[index];
     title.textContent=q.text;
     byId("question-dimension").textContent=DIMENSIONS.find(d=>d.id===q.dimension).title;
-    byId("question-hint").textContent=q.hint;
+    const hint=byId("question-hint");hint.textContent=q.hint;hint.hidden=!q.hint;
+    const criteria=byId("question-criteria");criteria.replaceChildren();
+    for(const point of q.criteria) criteria.append(el("li",point));
     err.hidden=true;options.replaceChildren();
-    for(const o of OPTIONS){
+    for(const o of optionsForQuestion(q)){
       const label=el("label",undefined,"option"),input=el("input");
       input.type="radio";input.name="answer";input.value=o.value;input.checked=answers[index]===o.value;
       input.addEventListener("change",()=>{answers[index]=o.value;err.hidden=true;progress();});
@@ -226,7 +308,7 @@ if (typeof document !== "undefined" && document.getElementById("question-form"))
   }
   function renderResult(){
     const report=evaluateProfile(answers);
-    if(!report){index=answers.findIndex(a=>!allowed.has(a));if(index<0)index=0;showQuiz();return;}
+    if(!report){index=answers.findIndex((a,i)=>!isAllowedAnswer(QUESTIONS[i],a));if(index<0)index=0;showQuiz();return;}
     const {profile,actions,applicableCount}=report;
     const open=profile.filter(d=>d.status==="open").length,partial=profile.filter(d=>d.status==="partial").length;
     const clear=profile.filter(d=>d.status==="clear").length,na=profile.filter(d=>d.status==="na").length;
@@ -268,7 +350,7 @@ if (typeof document !== "undefined" && document.getElementById("question-form"))
   }
   form.addEventListener("submit",event=>{
     event.preventDefault();
-    if(!allowed.has(answers[index])){err.hidden=false;options.querySelector("input")?.focus();return;}
+    if(!isAllowedAnswer(QUESTIONS[index],answers[index])){err.hidden=false;options.querySelector("input")?.focus();return;}
     if(index===QUESTIONS.length-1){renderResult();return;}
     index++;renderQuestion(true);
   });

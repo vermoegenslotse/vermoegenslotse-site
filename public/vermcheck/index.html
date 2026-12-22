@@ -39,8 +39,13 @@
         <fieldset>
           <legend id="question-title" tabindex="-1"></legend>
           <p id="question-dimension" class="dimension"></p>
-          <p id="question-hint" class="question-hint"></p>
-          <div id="options" class="options" aria-describedby="question-hint"></div>
+          <div class="criteria-panel" id="criteria-panel">
+            <h2 class="criteria-title">Denken Sie bei Ihrer Antwort an diese Punkte</h2>
+            <ul id="question-criteria"></ul>
+            <p id="question-hint" class="question-hint" hidden></p>
+          </div>
+          <p class="answer-instruction">Welche Einschätzung trifft auf Ihre Situation am ehesten zu?</p>
+          <div id="options" class="options" aria-describedby="criteria-panel"></div>
         </fieldset>
         <p class="error" id="question-error" role="alert" hidden>Bitte wählen Sie eine Antwort aus.</p>
         <div class="controls">
@@ -48,7 +53,7 @@
           <button type="submit" class="primary" id="next">Weiter</button>
         </div>
       </form>
-      <p class="small">Wählen Sie die Antwort, die Ihre heutige Situation am besten beschreibt. „Trifft auf mich nicht zu“ ist nur für tatsächlich nicht relevante Fragen gedacht.</p>
+      <p class="small">Die Prüfpunkte dienen Ihrer Orientierung. Wählen Sie eine Antwort für die gesamte Frage. Wenn Sie eine Einschätzung nicht sicher begründen können, ist auch „Das kann ich derzeit nicht beurteilen“ eine sinnvolle Antwort.</p>
     </section>
     <section id="result" class="result" aria-labelledby="result-title" hidden>
       <div class="result-hero">

@@ -94,3 +94,27 @@ legend{font-size:clamp(1.25rem,2.4vw,1.65rem);font-weight:750;line-height:1.35;c
 @media(max-width:680px){.top-inner{padding:12px 16px;flex-wrap:wrap}.top img{width:140px}.top nav{gap:14px}.wrap{padding:25px 16px 34px}.intro{grid-template-columns:1fr;gap:16px;margin-bottom:22px}.intro-aside{padding:17px}.profile{grid-template-columns:1fr}.result-actions button{width:100%}.contact-panel .primary{width:100%}.option{padding:11px 12px}}
 @page{size:A4;margin:13mm}
 @media print{body{background:white;font-size:10pt;line-height:1.45;color:#111}.top{border:0}.top-inner{padding:0 0 6mm}.top img{width:40mm}.top nav,.no-print,.footer,.contact-panel,.action-group a{display:none!important}.wrap{max-width:none;padding:0}.print-only{display:block}.result{margin:0}.result-hero{padding:0 0 4mm}.result-hero h2{font-size:19pt}.profile{grid-template-columns:repeat(2,minmax(0,1fr));gap:3mm;margin-bottom:5mm}.profile-card{padding:3mm;border:1px solid #999;break-inside:avoid}.panel{padding:3mm;box-shadow:none;border:1px solid #999}.action-group{break-inside:avoid}.answers-panel{display:block}.answers-panel summary{list-style:none}.answers-panel li{break-inside:avoid}.disclaimer{font-size:8pt;margin-top:5mm}.status{border:1px solid #888;color:#111!important;background:white!important}.result h3,.result h4{break-after:avoid}}
+
+/* Ampelübersicht: Farbe + Text, auch im Graustufendruck verständlich. */
+.status-summary{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:16px}
+.status-metric{display:flex;flex-direction:column;align-items:center;text-align:center;padding:15px 8px;border-radius:12px;background:#eef0ee;color:#48534a;border:1px solid currentColor}
+.status-metric strong{font-size:1.9rem;line-height:1.15;font-variant-numeric:tabular-nums}
+.status-metric span{font-size:.85rem;font-weight:700}
+.status-metric[data-status="clear"]{background:#e6f0e5;color:#2c5835}
+.status-metric[data-status="partial"]{background:#fbefd8;color:#82520c}
+.status-metric[data-status="open"]{background:#f9e9e9;color:#952f2f}
+.profile{display:grid;grid-template-columns:1fr;gap:0;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:white}
+.profile-card{display:grid;grid-template-columns:20px minmax(0,1fr) auto;gap:14px;align-items:center;border:0;border-bottom:1px solid var(--line);border-radius:0;padding:16px 20px}
+.profile-card:last-child{border-bottom:0}
+.profile-card h3{margin:0 0 4px;font-size:1.07rem}
+.profile-card p{margin:0}
+.ampel-dot{width:18px;height:18px;border-radius:50%;background:#7c887f}
+.ampel-dot[data-status="clear"]{background:#278341}
+.ampel-dot[data-status="partial"]{background:#b97809}
+.ampel-dot[data-status="open"]{background:#b73535}
+.report-panel{margin:0 0 24px;padding:24px;border:1px solid #c5d5c6;background:#edf4ed;border-radius:var(--radius)}
+.report-panel h3{font-size:1.4rem}
+.report-panel .small{margin:12px 0 0}
+.report-panel button:disabled{opacity:.68}
+@media(max-width:680px){.status-summary{grid-template-columns:repeat(2,minmax(0,1fr))}.profile-card{grid-template-columns:18px minmax(0,1fr);gap:8px 12px;padding:14px}.profile-card .status{grid-column:2;justify-self:start}.report-panel button{width:100%}}
+@media print{.status-summary{grid-template-columns:repeat(4,minmax(0,1fr));gap:2mm;margin-bottom:4mm}.status-metric{padding:2mm;border:1px solid #888;color:#111!important;background:white!important}.status-metric strong{font-size:16pt}.profile{grid-template-columns:1fr;gap:0;border:1px solid #aaa;margin:0 0 4mm}.profile-card{grid-template-columns:5mm minmax(0,1fr) auto;gap:3mm;padding:2.5mm;border:0;border-bottom:1px solid #aaa}.profile-card h3{font-size:10pt}.profile-card p{font-size:8.5pt}.profile-card .status{grid-column:auto}.ampel-dot{width:4mm;height:4mm;print-color-adjust:exact;-webkit-print-color-adjust:exact}.status{white-space:nowrap;font-size:8pt}.disclaimer{font-size:8pt}}

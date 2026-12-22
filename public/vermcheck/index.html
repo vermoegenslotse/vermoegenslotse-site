@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Vermögenscheck – Passt Ihr Vermögen zu Ihrem Leben?</title>
-  <meta name="description" content="14 Fragen zu sieben Bereichen Ihrer Vermögensarchitektur. Persönliche Selbsteinschätzung mit Auswertung und PDF, ohne Registrierung.">
+  <meta name="description" content="14 Fragen zu sieben Bereichen Ihrer Vermögensarchitektur. Persönliche Selbsteinschätzung mit Ampelauswertung, ohne Registrierung.">
   <link rel="stylesheet" href="/vermcheck/vermcheck.css">
   <script type="module" src="/vermcheck/vermcheck.js"></script>
 </head>
@@ -28,7 +28,7 @@
       </div>
       <aside class="intro-aside" aria-label="Was Sie erhalten">
         <h2>Ihre Auswertung</h2>
-        <ul><li>Sieben getrennte Handlungsfelder</li><li>Konkrete Anregungen zur weiteren Klärung</li><li>Ihre Ergebnisse als PDF zum Speichern</li></ul>
+        <ul><li>Sieben getrennte Handlungsfelder</li><li>Übersichtliche Ampelbewertung</li><li>Kurzauswertung zum Speichern</li></ul>
       </aside>
     </section>
     <noscript><p class="notice">Bitte aktivieren Sie JavaScript in Ihrem Browser, um den Vermögenscheck lokal auszuführen.</p></noscript>
@@ -58,18 +58,26 @@
         <p class="small">Die Bewertung zeigt, welche Themen Sie selbst als geregelt oder offen eingeschätzt haben. Sie misst weder die Qualität Ihrer Anlagen noch Ihr persönliches Risiko objektiv.</p>
         <p class="print-only" id="print-date"></p>
       </div>
-      <div id="profile" class="profile"></div>
-      <section class="panel priorities">
+      <div id="status-summary" class="status-summary" aria-label="Anzahl der Handlungsfelder pro Bewertung"></div>
+      <div id="profile" class="profile" aria-label="Ampelbewertung der sieben Handlungsfelder"></div>
+      <section class="report-panel no-print">
+        <p class="eyebrow">Persönlicher Vermögensbericht</p>
+        <h3>Ihre Ergebnisse im Detail verstehen</h3>
+        <p>Der ausführliche Vermögensbericht verbindet die Ampelübersicht mit der Einordnung Ihrer 14 Antworten und konkreten Prüfpunkten für Ihre weitere Planung.</p>
+        <button class="primary" type="button" disabled>Persönlichen Vermögensbericht per E-Mail anfordern</button>
+        <p class="small">Vorschau: Die freiwillige Anforderung per E-Mail wird noch eingerichtet. In dieser Version werden keine Kontaktdaten erfasst oder Antworten übermittelt.</p>
+      </section>
+      <section class="panel priorities no-print">
         <h3>Ihre nächsten Schritte</h3>
         <p id="priority-note"></p>
         <div id="action-list"></div>
       </section>
-      <details class="panel answers-panel" id="answer-details">
+      <details class="panel answers-panel no-print" id="answer-details">
         <summary>Ihre 14 Antworten im Überblick</summary>
         <ol id="answer-list"></ol>
       </details>
       <div class="result-actions no-print">
-        <button class="primary" id="print" type="button">Auswertung als PDF speichern</button>
+        <button class="primary" id="print" type="button">Ampelübersicht als PDF speichern</button>
         <button class="secondary" id="edit" type="button">Antworten bearbeiten</button>
         <button class="secondary" id="reset" type="button">Neu starten</button>
       </div>

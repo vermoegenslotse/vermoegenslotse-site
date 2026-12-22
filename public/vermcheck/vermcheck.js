@@ -156,10 +156,10 @@ export const OPTIONS = [
   {value:"unknown",label:"Kann ich nicht beurteilen",description:"Mir fehlen Informationen oder eine sichere Einschätzung."},
   {value:"na",label:"Trifft auf mich nicht zu",description:"Dieses Thema ist für meine Situation nicht relevant."}
 ];
-const STATUS = {
+export const STATUS = {
   open:"Klärungsbedarf",
-  partial:"Teilweise geklärt",
-  clear:"Nach eigener Einschätzung geregelt",
+  partial:"Prüfbedarf",
+  clear:"Geregelt",
   na:"Nicht bewertet"
 };
 const allowed = new Set(OPTIONS.map(o => o.value));
@@ -190,7 +190,7 @@ if (typeof document !== "undefined" && document.getElementById("question-form"))
   };
   const labels = Object.fromEntries(OPTIONS.map(o=>[o.value,o.label]));
   const answers=QUESTIONS.map(()=>null);
-  let index=0,expandedBeforePrint=false;
+  let index=0;
   const quiz=byId("check"), result=byId("result"), form=byId("question-form"), options=byId("options");
   const err=byId("question-error"), title=byId("question-title");
   const progress=()=>{
@@ -232,19 +232,22 @@ if (typeof document !== "undefined" && document.getElementById("question-form"))
     const clear=profile.filter(d=>d.status==="clear").length,na=profile.filter(d=>d.status==="na").length;
     byId("result-summary").textContent=!applicableCount
       ? "Sie haben alle Fragen als nicht zutreffend eingeordnet. Daraus lässt sich keine inhaltliche Einschätzung ableiten."
-      : "Von sieben Bereichen sind "+open+" mit Klärungsbedarf, "+partial+" teilweise geklärt und "+clear+" nach Ihrer Einschätzung geregelt"+(na?"; "+na+" nicht bewertet": "")+".";
+      : "Von sieben Bereichen sind "+open+" mit Klärungsbedarf, "+partial+" mit Prüfbedarf und "+clear+" nach Ihrer Einschätzung geregelt"+(na?"; "+na+" nicht bewertet": "")+".";
     byId("print-date").textContent="Erstellt am "+new Date().toLocaleDateString("de-DE");
+    const summaryNode=byId("status-summary");summaryNode.replaceChildren();
+    for(const [status,count] of [["clear",clear],["partial",partial],["open",open],["na",na]]){
+      const metric=el("div",undefined,"status-metric");metric.dataset.status=status;
+      metric.append(el("strong",String(count)),el("span",STATUS[status]));summaryNode.append(metric);
+    }
     const profileNode=byId("profile");profileNode.replaceChildren();
     for(const d of profile){
       const card=el("article",undefined,"profile-card");card.dataset.status=d.status;
+      const dot=el("span",undefined,"ampel-dot");dot.dataset.status=d.status;dot.setAttribute("aria-hidden","true");
+      const content=el("div",undefined,"profile-content");
+      content.append(el("h3",d.title),el("p",d.description));
+      if(d.naCount)content.append(el("p",d.naCount+" von "+d.items.length+" Fragen nicht zutreffend.","small"));
       const label=el("span",d.label,"status");label.dataset.status=d.status;
-      card.append(label,el("h3",d.title),el("p",d.description));
-      if(d.naCount)card.append(el("p",d.naCount+" von "+d.items.length+" Fragen als nicht zutreffend beantwortet."));
-      if(d.open.length||d.partial.length){
-        const list=el("ul");
-        for(const q of [...d.open,...d.partial])list.append(el("li","Frage "+q.id+": "+labels[q.answer]));
-        card.append(list);
-      }
+      card.append(dot,content,label);
       profileNode.append(card);
     }
     const actionsNode=byId("action-list");actionsNode.replaceChildren();
@@ -271,9 +274,9 @@ if (typeof document !== "undefined" && document.getElementById("question-form"))
   });
   byId("back").addEventListener("click",()=>{if(index>0){index--;renderQuestion(true);}});
   byId("edit").addEventListener("click",()=>{index=0;showQuiz();});
-  byId("reset").addEventListener("click",()=>{answers.fill(null);index=0;byId("profile").replaceChildren();byId("action-list").replaceChildren();byId("answer-list").replaceChildren();byId("answer-details").open=false;showQuiz();});
+  byId("reset").addEventListener("click",()=>{answers.fill(null);index=0;byId("profile").replaceChildren();byId("status-summary").replaceChildren();byId("action-list").replaceChildren();byId("answer-list").replaceChildren();byId("answer-details").open=false;showQuiz();});
   byId("print").addEventListener("click",()=>window.print());
-  window.addEventListener("beforeprint",()=>{expandedBeforePrint=byId("answer-details").open;byId("answer-details").open=true;});
-  window.addEventListener("afterprint",()=>{byId("answer-details").open=expandedBeforePrint;});
+
+
   renderQuestion();
 }

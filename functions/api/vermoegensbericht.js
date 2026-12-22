@@ -1,3 +1,4 @@
+import { reserveReport } from "../lib/vermcheck-limit.js";
 import { buildReport } from "../lib/vermcheck-report.js";
 import { evaluateProfile } from "../../public/vermcheck/vermcheck.js";
 
@@ -32,11 +33,12 @@ export async function onRequestPost({request,env}) {
     const verify=await fetch("https://challenges.cloudflare.com/turnstile/v0/siteverify",{method:"POST",body:new URLSearchParams({secret:env.TURNSTILE_SECRET_KEY,response:input.token}),signal:AbortSignal.timeout(10000)});
     const result=await verify.json();
     if(!verify.ok||!result.success||!hosts.has(result.hostname)||result.action!=="vermoegensbericht") return reply(403,{ok:false,error:"Sicherheitsprüfung fehlgeschlagen. Bitte erneut versuchen."});
-    // Fail closed until durable rate limiting is configured.
-    if(!env.VERMOGENSCHECK_LIMITER) return reply(503,{ok:false,error:"Berichtsversand noch nicht verfügbar."});
-    const limit=await env.VERMOGENSCHECK_LIMITER.limit({key:input.email.toLowerCase()});
-    if(!limit.success) return reply(429,{ok:false,error:"Bitte versuchen Sie es später erneut."});
-    const payload={...buildReport(input,crypto.randomUUID()),test:"false"};
+    if(!env.VERMOGENSCHECK_DB) return reply(503,{ok:false,error:"Berichtsversand noch nicht verfügbar."});
+    const ip=request.headers.get("CF-Connecting-IP");
+    if(!ip) return reply(503,{ok:false});
+    const id=crypto.randomUUID();
+    const payload={...buildReport(input,id),test:"false"};
+    if(!await reserveReport(env,input,ip,id)) return reply(429,{ok:false,error:"Bitte versuchen Sie es später erneut."});
     const url=new URL(env.ZOHO_VERMOGENSCHECK_WEBHOOK_URL);
     if(url.protocol!=="https:"||url.hostname!=="flow.zoho.eu") return reply(503,{ok:false});
     const sent=await fetch(url,{method:"POST",headers:{"Content-Type":"application/json; charset=utf-8"},body:JSON.stringify(payload),redirect:"error",signal:AbortSignal.timeout(15000)});

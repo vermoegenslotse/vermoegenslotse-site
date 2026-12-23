@@ -41,7 +41,7 @@ export async function onRequestPost({request,env}) {
     const ip=request.headers.get("CF-Connecting-IP");
     if(!ip) return reply(503,{ok:false});
     const id=crypto.randomUUID();
-    const payload={...buildReport(input,id),test:"false"};
+    const payload={...buildReport(input,id),test:preview?"true":"false"};
     if(!await reserveReport(env,input,ip,id)) return reply(429,{ok:false,error:"Bitte versuchen Sie es später erneut."});
     const url=new URL(env.ZOHO_VERMOGENSCHECK_WEBHOOK_URL);
     if(url.protocol!=="https:"||url.hostname!=="flow.zoho.eu") return reply(503,{ok:false});

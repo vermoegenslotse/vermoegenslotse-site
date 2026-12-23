@@ -370,7 +370,7 @@ if (typeof document !== "undefined" && document.getElementById("question-form"))
     const clear=()=>{token="";sync();};
     function mount(){
       if(widget!==null)return;
-      widget=window.turnstile.render(target,{sitekey:target.dataset.sitekey,action:"vermoegensbericht",callback:value=>{token=value;sync();say("");},"expired-callback":()=>{clear();say("Sicherheitsprüfung abgelaufen. Bitte erneut bestätigen.");},"error-callback":()=>{clear();say("Sicherheitsprüfung derzeit nicht verfügbar.");}});
+      widget=window.turnstile.render(target,{sitekey:target.dataset.sitekey,size:"flexible",action:"vermoegensbericht",callback:value=>{token=value;sync();},"expired-callback":()=>{clear();say("Sicherheitsprüfung abgelaufen. Bitte erneut bestätigen.");},"error-callback":()=>{clear();say("Sicherheitsprüfung derzeit nicht verfügbar.");}});
     }
     open.addEventListener("click",()=>{
       reportForm.hidden=false;open.hidden=true;

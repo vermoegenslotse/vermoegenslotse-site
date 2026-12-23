@@ -12,7 +12,6 @@ export async function onRequestPost({request,env}) {
   if (!origin || origin !== new URL(request.url).origin) return reply(403,{ok:false,error:"Anfrage nicht erlaubt."});
   if (!(request.headers.get("Content-Type")||"").toLowerCase().startsWith("application/json")) return reply(415,{ok:false});
   if (!env.TURNSTILE_SECRET_KEY || !env.ZOHO_VERMOGENSCHECK_WEBHOOK_URL) return reply(503,{ok:false,error:"Dienst vorübergehend nicht verfügbar."});
-  let stage="input";
   try {
     const reader=request.body?.getReader();
     if(!reader) return reply(400,{ok:false});
@@ -37,20 +36,18 @@ export async function onRequestPost({request,env}) {
     if(preview && input.email.toLowerCase() !== env.VERMOGENSCHECK_TEST_EMAIL.trim().toLowerCase()) return reply(403,{ok:false,error:"Nur die hinterlegte Testadresse ist zugelassen."});
     const verify=await fetch("https://challenges.cloudflare.com/turnstile/v0/siteverify",{method:"POST",body:new URLSearchParams({secret:env.TURNSTILE_SECRET_KEY,response:input.token}),signal:AbortSignal.timeout(10000)});
     const result=await verify.json();
-    if(!verify.ok||!result.success||result.hostname!==hostname||result.action!=="vermoegensbericht") { const codes=(Array.isArray(result["error-codes"])?result["error-codes"]:[]).filter(c=>["missing-input-secret","invalid-input-secret","missing-input-response","invalid-input-response","bad-request","timeout-or-duplicate","internal-error"].includes(c)); const diagnostic=!verify.ok?("HTTP "+verify.status+(codes.length?" / "+codes.join(","):"")):!result.success?(codes.join(",")||"verification-failed"):result.hostname!==hostname?"hostname-mismatch":"action-mismatch"; return reply(403,{ok:false,error:"Sicherheitsprüfung fehlgeschlagen. Bitte erneut versuchen."+(preview?" (Testdiagnose: "+diagnostic+")":"")}); }
+    if(!verify.ok||!result.success||result.hostname!==hostname||result.action!=="vermoegensbericht") return reply(403,{ok:false,error:"Sicherheitsprüfung fehlgeschlagen. Bitte erneut versuchen."});
     if(!env.VERMOGENSCHECK_DB) return reply(503,{ok:false,error:"Berichtsversand noch nicht verfügbar."});
     const ip=request.headers.get("CF-Connecting-IP");
     if(!ip) return reply(503,{ok:false});
     const id=crypto.randomUUID();
     const payload={...buildReport(input,id),test:preview?"true":"false"};
     if(!await reserveReport(env,input,ip,id)) return reply(429,{ok:false,error:"Bitte versuchen Sie es später erneut."});
-    stage="webhook-url";
     const url=new URL(env.ZOHO_VERMOGENSCHECK_WEBHOOK_URL);
     if(url.protocol!=="https:"||url.hostname!=="flow.zoho.eu") return reply(503,{ok:false});
-    stage="webhook-request";
     const sent=await fetch(url,{method:"POST",headers:{"Content-Type":"application/json; charset=utf-8"},body:JSON.stringify(payload),redirect:"manual",signal:AbortSignal.timeout(30000)});
-    if(!sent.ok) return reply(502,{ok:false,error:"Berichtsanforderung konnte nicht bestätigt werden."+(preview?" (HTTP "+sent.status+")":"")});
+    if(!sent.ok) return reply(502,{ok:false,error:"Berichtsanforderung konnte nicht bestätigt werden."});
     return reply(202,{ok:true,message:"Ihre Berichtsanforderung wurde entgegengenommen."});
-  }catch(e){const kind=["TimeoutError","AbortError","TypeError","Error"].includes(e?.name)?e.name:"Other";return reply(503,{ok:false,error:"Dienst vorübergehend nicht verfügbar."+(preview?" (Testdiagnose: "+stage+" / "+kind+")":"")});}
+  }catch{ return reply(503,{ok:false,error:"Dienst vorübergehend nicht verfügbar."}); }
 }
 export function onRequestGet(){return reply(405,{ok:false});}

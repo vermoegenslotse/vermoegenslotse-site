@@ -48,9 +48,9 @@ export async function onRequestPost({request,env}) {
     const url=new URL(env.ZOHO_VERMOGENSCHECK_WEBHOOK_URL);
     if(url.protocol!=="https:"||url.hostname!=="flow.zoho.eu") return reply(503,{ok:false});
     stage="webhook-request";
-    const sent=await fetch(url,{method:"POST",headers:{"Content-Type":"application/json; charset=utf-8"},body:JSON.stringify(payload),redirect:"error",signal:AbortSignal.timeout(15000)});
-    if(!sent.ok) return reply(502,{ok:false,error:"Berichtsanforderung konnte nicht bestätigt werden."});
+    const sent=await fetch(url,{method:"POST",headers:{"Content-Type":"application/json; charset=utf-8"},body:JSON.stringify(payload),redirect:"manual",signal:AbortSignal.timeout(30000)});
+    if(!sent.ok) return reply(502,{ok:false,error:"Berichtsanforderung konnte nicht bestätigt werden."+(preview?" (HTTP "+sent.status+")":"")});
     return reply(202,{ok:true,message:"Ihre Berichtsanforderung wurde entgegengenommen."});
-  }catch{return reply(503,{ok:false,error:"Dienst vorübergehend nicht verfügbar."+(preview?" (Testdiagnose: "+stage+")":"")});}
+  }catch(e){const kind=["TimeoutError","AbortError","TypeError","Error"].includes(e?.name)?e.name:"Other";return reply(503,{ok:false,error:"Dienst vorübergehend nicht verfügbar."+(preview?" (Testdiagnose: "+stage+" / "+kind+")":"")});}
 }
 export function onRequestGet(){return reply(405,{ok:false});}

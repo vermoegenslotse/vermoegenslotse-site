@@ -12,6 +12,7 @@ export async function onRequestPost({request,env}) {
   if (!origin || origin !== new URL(request.url).origin) return reply(403,{ok:false,error:"Anfrage nicht erlaubt."});
   if (!(request.headers.get("Content-Type")||"").toLowerCase().startsWith("application/json")) return reply(415,{ok:false});
   if (!env.TURNSTILE_SECRET_KEY || !env.ZOHO_VERMOGENSCHECK_WEBHOOK_URL) return reply(503,{ok:false,error:"Dienst vorübergehend nicht verfügbar."});
+  let stage="input";
   try {
     const reader=request.body?.getReader();
     if(!reader) return reply(400,{ok:false});
@@ -43,11 +44,13 @@ export async function onRequestPost({request,env}) {
     const id=crypto.randomUUID();
     const payload={...buildReport(input,id),test:preview?"true":"false"};
     if(!await reserveReport(env,input,ip,id)) return reply(429,{ok:false,error:"Bitte versuchen Sie es später erneut."});
+    stage="webhook-url";
     const url=new URL(env.ZOHO_VERMOGENSCHECK_WEBHOOK_URL);
     if(url.protocol!=="https:"||url.hostname!=="flow.zoho.eu") return reply(503,{ok:false});
+    stage="webhook-request";
     const sent=await fetch(url,{method:"POST",headers:{"Content-Type":"application/json; charset=utf-8"},body:JSON.stringify(payload),redirect:"error",signal:AbortSignal.timeout(15000)});
     if(!sent.ok) return reply(502,{ok:false,error:"Berichtsanforderung konnte nicht bestätigt werden."});
     return reply(202,{ok:true,message:"Ihre Berichtsanforderung wurde entgegengenommen."});
-  }catch{return reply(503,{ok:false,error:"Dienst vorübergehend nicht verfügbar."});}
+  }catch{return reply(503,{ok:false,error:"Dienst vorübergehend nicht verfügbar."+(preview?" (Testdiagnose: "+stage+")":"")});}
 }
 export function onRequestGet(){return reply(405,{ok:false});}

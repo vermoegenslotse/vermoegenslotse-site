@@ -1,0 +1,79 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import rawEntries from "../data/avd-marktmonitor.json";
+const entries = rawEntries as Array<{name:string;category:string;product:string;concept:string;cost:string;status:string;page?:number;sourceDate:string;verification:string;certification?:string;checkUrl?:string;checkedDate?:string}>;
+const sorted = [...entries].sort((a,b)=>a.name.localeCompare(b.name,"de"));
+const categories = ["Altersvorsorgeangebote","Plattformen","Investmentbausteine"];
+---
+<BaseLayout title="AVD-Marktmonitor 2027 | Vermögenslotse">
+<main class="monitor">
+<section class="intro">
+<div class="container">
+<p class="eyebrow">VERMÖGENSLOTSE · MARKTMONITOR</p>
+<h1>Altersvorsorge 2027 – Der Markt im Überblick</h1>
+<p class="lead">Anbieter entdecken. Konzepte verstehen. Unterschiede erkennen.</p>
+<p>Der Marktmonitor ordnet angekündigte Altersvorsorgelösungen, Plattformen und Investmentbausteine ein. Er ist eine Orientierungshilfe, keine Bestenliste und keine Produktempfehlung.</p>
+<p><strong>Quellenstand: 28. Dezember 2026</strong> · Version 1.1 · Redaktionelle Marktbeobachtung · {entries.length} Einträge</p>
+<a href="/altersvorsorgedepot#webinare">Zur Reform und zu den kostenfreien Webinaren →</a>
+</div>
+</section>
+<section class="container content" aria-labelledby="overview">
+<h2 id="overview">Marktübersicht</h2>
+<p class="notice"><strong>Vorläufiger Informationsstand:</strong> Die Angaben beruhen auf Fachpresse und einzelnen ergänzenden Anbieterinformationen. Der jeweilige Prüfstand ist am Eintrag angegeben. Zertifizierungen und vollständige Vertragsunterlagen sind noch nicht geprüft. Ein angekündigtes Angebot ist nicht gleichbedeutend mit einem abschließbaren Vertrag.</p>
+<div class="filters">
+<label for="market-search">Anbieter oder Konzept suchen<input id="market-search" type="search" placeholder="z. B. ETF, Fidelity, Garantie"/></label>
+<label for="market-category">Marktbereich<select id="market-category"><option value="">Alle Marktbereiche</option>{categories.map(c=><option value={c}>{c}</option>)}</select></label>
+<button id="market-reset" type="button">Filter zurücksetzen</button>
+</div>
+<label class="verification-filter" for="market-verification">Prüfstand <select id="market-verification"><option value="">Alle Prüfstände</option>{[...new Set(entries.map(e=>e.verification))].map(v=><option value={v}>{v}</option>)}</select></label>
+<p id="market-count" role="status" aria-live="polite">{entries.length} Einträge</p>
+<div class="entries">
+{sorted.map(e=><article class="entry" data-market-entry data-category={e.category} data-verification={e.verification}>
+<p class="category">{e.category}</p>
+<h3>{e.name}</h3>
+<p class="product">{e.product}</p>
+<p class="statusline">{e.status}</p>
+<p class="verification">{e.verification}</p>
+<details><summary>Konzept, Kosten und Quellen ansehen</summary><p>{e.concept}</p>
+<dl><dt>Gemeldeter Status</dt><dd>{e.status}</dd><dt>Kostenhinweis laut Bericht</dt><dd>{e.cost}</dd></dl>
+<p><strong>Zertifizierung:</strong> {e.certification || "Nicht geprüft"}</p><small>Quellenstand: {e.sourceDate}{e.page ? " · Fachartikel, PDF-S. "+e.page : ""}</small>{e.checkUrl && <p><a href={e.checkUrl} target="_blank" rel="noopener noreferrer">Ergänzende Quelle ansehen ↗</a><br/><small>Prüfdatum: {e.checkedDate}</small></p>}</details>
+</article>)}
+</div>
+<p id="market-empty" hidden>Keine passenden Einträge gefunden.</p>
+</section>
+<section class="container content methodology">
+<h2>Wie Sie die Angaben einordnen sollten</h2>
+<p>Ein Fonds ist kein Altersvorsorgevertrag. Eine Plattform kann mehrere Anbieter bedienen. Kooperationen können sich überschneiden; die Zahl der Einträge entspricht daher nicht der Zahl eigenständiger Verträge.</p>
+<p>Fondskosten (TER), Vertragskosten, Depotentgelte und Transaktionskosten haben unterschiedliche Bezugsgrößen. Zeitlich begrenzte Erstattungen und Sonderkonditionen sind keine dauerhaft zugesicherten Gesamtkosten. Deshalb gibt es keine Kostensortierung.</p>
+<p>Die Übersicht ist nicht vollständig. Maßgeblich sind die aktuellen zertifizierten Vertragsunterlagen und individuellen Konditionen. Eine Aufnahme stellt keine Aussage über Eignung oder eine Geschäftsbeziehung dar.</p>
+<p>Quelle: Birte Penshorn, DAS INVESTMENT, <a href="https://www.dasinvestment.com/altersvorsorge-depot-etf-fonds-produkte-ueberblick/">Diese Produkte bringen Anbieter für das Altersvorsorgedepot auf den Markt</a>, aktualisiert 28.12.2026. Eigenständige redaktionelle Zusammenfassung.</p>
+<div class="cta"><h2>Welche Lösung passt zu Ihrer Situation?</h2><p>In unseren kostenfreien Webinaren erläutern wir die Grundlagen und die Besonderheiten bestehender Riester-Verträge.</p><a href="/altersvorsorgedepot#webinare">Webinare ansehen →</a></div>
+</section>
+</main>
+</BaseLayout>
+<script>
+const search = document.querySelector<HTMLInputElement>("#market-search");
+const category = document.querySelector<HTMLSelectElement>("#market-category");
+const verification = document.querySelector<HTMLSelectElement>("#market-verification");
+const count = document.querySelector("#market-count");
+const empty = document.querySelector<HTMLElement>("#market-empty");
+const cards = Array.from(document.querySelectorAll<HTMLElement>("[data-market-entry]"));
+function filter(){
+ const q=(search?.value || "").trim().toLocaleLowerCase("de");
+ const c=category?.value || "";
+ let n=0;
+ cards.forEach(card=>{
+ const show=(!verification?.value || card.dataset.verification===verification.value) && (!c || card.dataset.category===c) && (!q || (card.textContent || "").toLocaleLowerCase("de").includes(q));
+ card.hidden=!show; if(show)n++;
+ });
+ if(count)count.textContent=n+" von "+cards.length+" Einträgen";
+ if(empty)empty.hidden=n!==0;
+}
+search?.addEventListener("input",filter);
+category?.addEventListener("change",filter);
+verification?.addEventListener("change",filter);
+document.querySelector("#market-reset")?.addEventListener("click",()=>{if(search)search.value="";if(category)category.value="";if(verification)verification.value="";filter();search?.focus();});
+</script>
+<style>
+.monitor{color:#24362a;line-height:1.6}.monitor .container{width:min(1120px,92%);margin-inline:auto}.intro{background:#edf3ed;padding:64px 0;border-bottom:4px solid #D87808}.eyebrow,.category{font-size:.82rem;font-weight:700;letter-spacing:.07em;color:#284830}.intro h1{max-width:850px;color:#284830;line-height:1.15;font-size:clamp(2rem,4vw,3.3rem)}.lead{font-size:1.3rem;font-weight:600}.intro p{max-width:850px}.content{padding-block:36px}.notice{background:#fff4e3;border-left:4px solid #D87808;padding:16px 20px}.filters{display:grid;grid-template-columns:2fr 1fr auto;gap:16px;align-items:end;margin:24px 0}.filters label{display:grid;gap:6px;font-weight:700}.filters input,.filters select,.filters button{font:inherit;min-height:44px;border:1px solid #87998a;border-radius:8px;padding:8px 12px;background:white;color:#24362a;min-width:0;width:100%;box-sizing:border-box}.filters button{cursor:pointer;background:#284830;color:white}.entries{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}.entry{border:1px solid #cbd7cb;border-radius:14px;padding:22px;background:#fff;overflow-wrap:anywhere}.entry[hidden],#market-empty[hidden]{display:none}.entry h3{margin:5px 0;color:#284830;font-size:1.3rem}.product{font-weight:700}.entry dl{border-top:1px solid #dce5dc;padding-top:12px}.entry dt{font-weight:700;font-size:.88rem}.entry dd{margin:0 0 12px}.entry small{color:#465b4a}.monitor a{color:#284830;text-decoration:underline;font-weight:700}.monitor :focus-visible{outline:3px solid #a85800;outline-offset:3px}.cta{background:#edf3ed;padding:24px;border-radius:14px;margin-top:24px}@media(max-width:720px){.entries,.filters{grid-template-columns:1fr}.intro{padding:36px 0}.entry{padding:18px}}
+.verification-filter{display:flex;flex-wrap:wrap;align-items:center;gap:12px;font-weight:700}.verification-filter select{font:inherit;padding:8px;max-width:100%;border:1px solid #87998a;border-radius:8px;background:white;color:#24362a}.statusline{font-weight:600;margin-bottom:4px}.verification{font-size:.85rem;color:#465b4a}.entry details{border-top:1px solid #dce5dc;padding-top:12px}.entry summary{cursor:pointer;color:#284830;font-weight:700}.entry{align-self:start}.entry details[open] summary{margin-bottom:12px}</style>

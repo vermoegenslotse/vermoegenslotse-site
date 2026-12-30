@@ -8,7 +8,8 @@
     "status": "Bereits aufgelegt",
     "page": 2,
     "sourceDate": "2026-12-28",
-    "verification": "Fachpresse – nicht primärquellengeprüft"
+    "verification": "Fachpresse – Primärprüfung offen",
+    "certification": "Nicht geprüft"
   },
   {
     "name": "Acatis / Baader Bank / Financial.com",
@@ -19,7 +20,8 @@
     "status": "Angekündigt",
     "page": 3,
     "sourceDate": "2026-12-28",
-    "verification": "Fachpresse – nicht primärquellengeprüft"
+    "verification": "Fachpresse – Primärprüfung offen",
+    "certification": "Nicht geprüft"
   },
   {
     "name": "Allianz",
@@ -30,7 +32,8 @@
     "status": "01.01.2027 geplant",
     "page": 3,
     "sourceDate": "2026-12-28",
-    "verification": "Fachpresse – nicht primärquellengeprüft"
+    "verification": "Fachpresse – Primärprüfung offen",
+    "certification": "Nicht geprüft"
   },
   {
     "name": "Alte Leipziger",
@@ -41,7 +44,8 @@
     "status": "01.01.2027 geplant",
     "page": 4,
     "sourceDate": "2026-12-28",
-    "verification": "Fachpresse – nicht primärquellengeprüft"
+    "verification": "Fachpresse – Primärprüfung offen",
+    "certification": "Nicht geprüft"
   },
   {
     "name": "BCA / Oddo BHF AM / Xaver",
@@ -52,7 +56,8 @@
     "status": "Januar 2027 geplant",
     "page": 4,
     "sourceDate": "2026-12-28",
-    "verification": "Fachpresse – nicht primärquellengeprüft"
+    "verification": "Fachpresse – Primärprüfung offen",
+    "certification": "Nicht geprüft"
   },
   {
     "name": "BCA / Franklin Templeton / Morgenfund",
@@ -63,7 +68,8 @@
     "status": "Angekündigt",
     "page": 5,
     "sourceDate": "2026-12-28",
-    "verification": "Fachpresse – nicht primärquellengeprüft"
+    "verification": "Fachpresse – Primärprüfung offen",
+    "certification": "Nicht geprüft"
   },
   {
     "name": "Comdirect",
@@ -74,18 +80,24 @@
     "status": "01.01.2027 geplant",
     "page": 5,
     "sourceDate": "2026-12-28",
-    "verification": "Fachpresse – nicht primärquellengeprüft"
+    "verification": "Anbieter bestätigt Konzept; Kosten sekundär gestützt",
+    "certification": "Nicht geprüft",
+    "checkUrl": "https://www.commerzbank.de/konzern/newsroom/pressemitteilungen/2026/20261202-pm-altersvorsorgedepot.pdf%3B2026-12-11",
+    "checkedDate": "2026-12-30"
   },
   {
     "name": "Deka",
     "category": "Altersvorsorgeangebote",
     "product": "Standard und Individualdepot",
     "concept": "ETF-Standard mit optionaler Risikosteuerung; aktive Individualstrategie; Sparkassen",
-    "cost": "Individualdepot: 1,0–1,5 % p.a. je Laufzeit laut Bericht",
+    "cost": "Standard 0,10 % laufende Kosten; Individualangebot 1,0–1,5 % Effektivkosten je Laufzeit.",
     "status": "Januar 2027 geplant",
     "page": 6,
     "sourceDate": "2026-12-28",
-    "verification": "Fachpresse – nicht primärquellengeprüft"
+    "verification": "Sekundärquelle bestätigt Teilangaben",
+    "certification": "Nicht geprüft",
+    "checkUrl": "https://www.computerbild.de/artikel/News-Finanzen-Altersvorsorgedepot-Grosser-Vergleich-von-Anbietern-Kosten-f86ab63-42513935.html",
+    "checkedDate": "2026-12-30"
   },
   {
     "name": "Deutsche Asset Management (DWS)",
@@ -96,7 +108,8 @@
     "status": "Angekündigt",
     "page": 6,
     "sourceDate": "2026-12-28",
-    "verification": "Fachpresse – nicht primärquellengeprüft"
+    "verification": "Fachpresse – Primärprüfung offen",
+    "certification": "Nicht geprüft"
   },
   {
     "name": "Deutsche Bank",
@@ -107,7 +120,10 @@
     "status": "Zum Marktstart geplant",
     "page": 7,
     "sourceDate": "2026-12-28",
-    "verification": "Fachpresse – nicht primärquellengeprüft"
+    "verification": "Sekundärquelle bestätigt Teilangaben",
+    "certification": "Nicht geprüft",
+    "checkUrl": "https://www.computerbild.de/artikel/News-Finanzen-Altersvorsorgedepot-Grosser-Vergleich-von-Anbietern-Kosten-f86ab63-42513935.html",
+    "checkedDate": "2026-12-30"
   },
   {
     "name": "DKB",
@@ -118,7 +134,10 @@
     "status": "01.01.2027 geplant",
     "page": 7,
     "sourceDate": "2026-12-28",
-    "verification": "Fachpresse – nicht primärquellengeprüft"
+    "verification": "Sekundärquelle bestätigt Teilangaben",
+    "certification": "Nicht geprüft",
+    "checkUrl": "https://www.computerbild.de/artikel/News-Finanzen-Altersvorsorgedepot-Grosser-Vergleich-von-Anbietern-Kosten-f86ab63-42513935.html",
+    "checkedDate": "2026-12-30"
   },
   {
     "name": "Ergo",
@@ -129,18 +148,22 @@
     "status": "Zum Marktstart geplant",
     "page": 7,
     "sourceDate": "2026-12-28",
-    "verification": "Fachpresse – nicht primärquellengeprüft"
+    "verification": "Fachpresse – Primärprüfung offen",
+    "certification": "Nicht geprüft"
   },
   {
     "name": "Fidelity",
     "category": "Altersvorsorgeangebote",
-    "product": "Vorsorgedepot, Standard, Plus",
+    "product": "Vorsorge-Depot, Standard, Plus, Select",
     "concept": "Aktive ETFs; Plus mit gemanagten Risikoprofilen; FFB-Plattform",
-    "cost": "Produktkosten 0,35 bzw. 0,75 % p.a. + 12 € Depotentgelt; Plus 1,35 % + 24 €",
+    "cost": "0,35 % bzw. 0,75 % + 12 € jährlich; Plus 1,35 % + 24 € jährlich; Select partnerabhängig.",
     "status": "01.01.2027 geplant",
     "page": 8,
     "sourceDate": "2026-12-28",
-    "verification": "Fachpresse – nicht primärquellengeprüft"
+    "verification": "Anbieterangaben teilweise bestätigt",
+    "certification": "Nicht geprüft",
+    "checkUrl": "https://fondsgespraeche.ffb.de/media/Infohub%20FFB/PDFs/FFB%20INS%21GHTS_Eine%20gro%C3%9Fe%20Chance%20Das%20Altersvorsorgedepot.pdf",
+    "checkedDate": "2026-12-30"
   },
   {
     "name": "FFB / Dimensional",
@@ -151,18 +174,22 @@
     "status": "Q1 2027 geplant",
     "page": 9,
     "sourceDate": "2026-12-28",
-    "verification": "Fachpresse – nicht primärquellengeprüft"
+    "verification": "Fachpresse – Primärprüfung offen",
+    "certification": "Nicht geprüft"
   },
   {
     "name": "Flatexdegiro",
     "category": "Altersvorsorgeangebote",
-    "product": "Core Standarddepot",
+    "product": "Core, Plus, Flex",
     "concept": "Depot ohne Vertrags- oder Depotgebühr laut Ankündigung",
-    "cost": "0,07 % laufende Kosten; Erstattung erste fünf Jahre angekündigt",
+    "cost": "Core TER max. 0,07 %; Erstattung erste fünf Jahre ab Produktstart. Plus TER max. 0,23 %. Flex abhängig von Auswahl. Spreads bleiben möglich.",
     "status": "Angekündigt",
     "page": 9,
     "sourceDate": "2026-12-28",
-    "verification": "Fachpresse – nicht primärquellengeprüft"
+    "verification": "Anbieterangaben teilweise bestätigt",
+    "certification": "Nicht geprüft",
+    "checkUrl": "https://www.flatex.de/fileadmin/dateien_flatex/pdf/261124_pm_rebalancing_fuer_altersvorsorgedepots.pdf",
+    "checkedDate": "2026-12-30"
   },
   {
     "name": "Fondsnet",
@@ -173,7 +200,8 @@
     "status": "Entwickelt",
     "page": 9,
     "sourceDate": "2026-12-28",
-    "verification": "Fachpresse – nicht primärquellengeprüft"
+    "verification": "Fachpresse – Primärprüfung offen",
+    "certification": "Nicht geprüft"
   },
   {
     "name": "Franklin Templeton",
@@ -184,7 +212,8 @@
     "status": "Bereits aufgelegt",
     "page": 10,
     "sourceDate": "2026-12-28",
-    "verification": "Fachpresse – nicht primärquellengeprüft"
+    "verification": "Fachpresse – Primärprüfung offen",
+    "certification": "Nicht geprüft"
   },
   {
     "name": "Franklin Templeton / Finanzguru",
@@ -195,7 +224,8 @@
     "status": "01.01.2027 geplant",
     "page": 10,
     "sourceDate": "2026-12-28",
-    "verification": "Fachpresse – nicht primärquellengeprüft"
+    "verification": "Fachpresse – Primärprüfung offen",
+    "certification": "Nicht geprüft"
   },
   {
     "name": "Franklin Templeton / Morgenfund",
@@ -206,7 +236,8 @@
     "status": "Termin offen",
     "page": 10,
     "sourceDate": "2026-12-28",
-    "verification": "Fachpresse – nicht primärquellengeprüft"
+    "verification": "Fachpresse – Primärprüfung offen",
+    "certification": "Nicht geprüft"
   },
   {
     "name": "Greiff Capital",
@@ -217,7 +248,8 @@
     "status": "Bereits aufgelegt",
     "page": 11,
     "sourceDate": "2026-12-28",
-    "verification": "Fachpresse – nicht primärquellengeprüft"
+    "verification": "Fachpresse – Primärprüfung offen",
+    "certification": "Nicht geprüft"
   },
   {
     "name": "Growney / Vanguard",
@@ -228,7 +260,8 @@
     "status": "Januar 2027 vorgesehen",
     "page": 11,
     "sourceDate": "2026-12-28",
-    "verification": "Fachpresse – nicht primärquellengeprüft"
+    "verification": "Fachpresse – Primärprüfung offen",
+    "certification": "Nicht geprüft"
   },
   {
     "name": "Hansainvest / Investify Tech / Baader Bank",
@@ -239,7 +272,8 @@
     "status": "Projekt verändert",
     "page": 12,
     "sourceDate": "2026-12-28",
-    "verification": "Fachpresse – nicht primärquellengeprüft"
+    "verification": "Fachpresse – Primärprüfung offen",
+    "certification": "Nicht geprüft"
   },
   {
     "name": "Helvetia / Oddo BHF AM / Xaver",
@@ -250,7 +284,8 @@
     "status": "01.01.2027 geplant",
     "page": 12,
     "sourceDate": "2026-12-28",
-    "verification": "Fachpresse – nicht primärquellengeprüft"
+    "verification": "Fachpresse – Primärprüfung offen",
+    "certification": "Nicht geprüft"
   },
   {
     "name": "ING",
@@ -261,7 +296,10 @@
     "status": "Angekündigt",
     "page": 13,
     "sourceDate": "2026-12-28",
-    "verification": "Fachpresse – nicht primärquellengeprüft"
+    "verification": "Sekundärquelle bestätigt Teilangaben",
+    "certification": "Nicht geprüft",
+    "checkUrl": "https://www.computerbild.de/artikel/News-Finanzen-Altersvorsorgedepot-Grosser-Vergleich-von-Anbietern-Kosten-f86ab63-42513935.html",
+    "checkedDate": "2026-12-30"
   },
   {
     "name": "Jung, DMS & Cie.",
@@ -272,7 +310,8 @@
     "status": "Im Aufbau",
     "page": 13,
     "sourceDate": "2026-12-28",
-    "verification": "Fachpresse – nicht primärquellengeprüft"
+    "verification": "Fachpresse – Primärprüfung offen",
+    "certification": "Nicht geprüft"
   },
   {
     "name": "J.P. Morgan / Unitplus",
@@ -283,7 +322,8 @@
     "status": "Januar 2027 geplant",
     "page": 13,
     "sourceDate": "2026-12-28",
-    "verification": "Fachpresse – nicht primärquellengeprüft"
+    "verification": "Fachpresse – Primärprüfung offen",
+    "certification": "Nicht geprüft"
   },
   {
     "name": "Morgenfund / Amundi",
@@ -294,7 +334,8 @@
     "status": "Angekündigt",
     "page": 14,
     "sourceDate": "2026-12-28",
-    "verification": "Fachpresse – nicht primärquellengeprüft"
+    "verification": "Fachpresse – Primärprüfung offen",
+    "certification": "Nicht geprüft"
   },
   {
     "name": "Morgenfund / Blackrock",
@@ -305,7 +346,8 @@
     "status": "Q2 2027 geplant",
     "page": 14,
     "sourceDate": "2026-12-28",
-    "verification": "Fachpresse – nicht primärquellengeprüft"
+    "verification": "Fachpresse – Primärprüfung offen",
+    "certification": "Nicht geprüft"
   },
   {
     "name": "Morgenfund / J.P. Morgan",
@@ -316,7 +358,8 @@
     "status": "Angekündigt",
     "page": 14,
     "sourceDate": "2026-12-28",
-    "verification": "Fachpresse – nicht primärquellengeprüft"
+    "verification": "Fachpresse – Primärprüfung offen",
+    "certification": "Nicht geprüft"
   },
   {
     "name": "N26 / Franklin Templeton",
@@ -327,7 +370,8 @@
     "status": "Angekündigt",
     "page": 15,
     "sourceDate": "2026-12-28",
-    "verification": "Fachpresse – nicht primärquellengeprüft"
+    "verification": "Fachpresse – Primärprüfung offen",
+    "certification": "Nicht geprüft"
   },
   {
     "name": "Nao",
@@ -338,7 +382,8 @@
     "status": "Angekündigt",
     "page": 15,
     "sourceDate": "2026-12-28",
-    "verification": "Fachpresse – nicht primärquellengeprüft"
+    "verification": "Fachpresse – Primärprüfung offen",
+    "certification": "Nicht geprüft"
   },
   {
     "name": "Netfonds",
@@ -349,7 +394,8 @@
     "status": "Angekündigt",
     "page": 16,
     "sourceDate": "2026-12-28",
-    "verification": "Fachpresse – nicht primärquellengeprüft"
+    "verification": "Fachpresse – Primärprüfung offen",
+    "certification": "Nicht geprüft"
   },
   {
     "name": "Oddo BHF / Xaver",
@@ -360,7 +406,8 @@
     "status": "Angekündigt",
     "page": 16,
     "sourceDate": "2026-12-28",
-    "verification": "Fachpresse – nicht primärquellengeprüft"
+    "verification": "Fachpresse – Primärprüfung offen",
+    "certification": "Nicht geprüft"
   },
   {
     "name": "Ökoworld",
@@ -371,7 +418,8 @@
     "status": "Jahreswechsel geplant",
     "page": 17,
     "sourceDate": "2026-12-28",
-    "verification": "Fachpresse – nicht primärquellengeprüft"
+    "verification": "Fachpresse – Primärprüfung offen",
+    "certification": "Nicht geprüft"
   },
   {
     "name": "Quirion / Vanguard",
@@ -382,7 +430,8 @@
     "status": "Angekündigt",
     "page": 17,
     "sourceDate": "2026-12-28",
-    "verification": "Fachpresse – nicht primärquellengeprüft"
+    "verification": "Fachpresse – Primärprüfung offen",
+    "certification": "Nicht geprüft"
   },
   {
     "name": "Revolut",
@@ -393,7 +442,8 @@
     "status": "Angekündigt",
     "page": 18,
     "sourceDate": "2026-12-28",
-    "verification": "Fachpresse – nicht primärquellengeprüft"
+    "verification": "Fachpresse – Primärprüfung offen",
+    "certification": "Nicht geprüft"
   },
   {
     "name": "Sauren",
@@ -404,7 +454,8 @@
     "status": "Bereits aufgelegt",
     "page": 18,
     "sourceDate": "2026-12-28",
-    "verification": "Fachpresse – nicht primärquellengeprüft"
+    "verification": "Fachpresse – Primärprüfung offen",
+    "certification": "Nicht geprüft"
   },
   {
     "name": "Scalable",
@@ -415,7 +466,10 @@
     "status": "Angekündigt",
     "page": 19,
     "sourceDate": "2026-12-28",
-    "verification": "Fachpresse – nicht primärquellengeprüft"
+    "verification": "Sekundärquelle bestätigt Teilangaben",
+    "certification": "Nicht geprüft",
+    "checkUrl": "https://www.computerbild.de/artikel/News-Finanzen-Altersvorsorgedepot-Grosser-Vergleich-von-Anbietern-Kosten-f86ab63-42513935.html",
+    "checkedDate": "2026-12-30"
   },
   {
     "name": "Sunrise App",
@@ -426,7 +480,8 @@
     "status": "Vormerkung",
     "page": 19,
     "sourceDate": "2026-12-28",
-    "verification": "Fachpresse – nicht primärquellengeprüft"
+    "verification": "Fachpresse – Primärprüfung offen",
+    "certification": "Nicht geprüft"
   },
   {
     "name": "Trade Republic",
@@ -437,7 +492,10 @@
     "status": "Angekündigt",
     "page": 20,
     "sourceDate": "2026-12-28",
-    "verification": "Fachpresse – nicht primärquellengeprüft"
+    "verification": "Sekundärquelle bestätigt Teilangaben",
+    "certification": "Nicht geprüft",
+    "checkUrl": "https://www.computerbild.de/artikel/News-Finanzen-Altersvorsorgedepot-Grosser-Vergleich-von-Anbietern-Kosten-f86ab63-42513935.html",
+    "checkedDate": "2026-12-30"
   },
   {
     "name": "Union Investment",
@@ -448,7 +506,8 @@
     "status": "2027 geplant",
     "page": 21,
     "sourceDate": "2026-12-28",
-    "verification": "Fachpresse – nicht primärquellengeprüft"
+    "verification": "Fachpresse – Primärprüfung offen",
+    "certification": "Nicht geprüft"
   },
   {
     "name": "Universal Investment / Baader Bank / Smartbroker",
@@ -459,6 +518,20 @@
     "status": "Angekündigt",
     "page": 21,
     "sourceDate": "2026-12-28",
-    "verification": "Fachpresse – nicht primärquellengeprüft"
+    "verification": "Fachpresse – Primärprüfung offen",
+    "certification": "Nicht geprüft"
+  },
+  {
+    "name": "Commerzbank",
+    "category": "Altersvorsorgeangebote",
+    "product": "Beratungsbasiertes Altersvorsorgedepot",
+    "concept": "Zwei aktiv verwaltete Multi-Asset-Fonds; persönliche Beratung.",
+    "cost": "0,80 % p.a. laut Anbieter einschließlich Beratung; keine weiteren Kosten laut Pressemitteilung.",
+    "status": "Januar 2027 geplant",
+    "sourceDate": "2026-12-02",
+    "verification": "Anbieterangaben teilweise bestätigt",
+    "checkUrl": "https://www.commerzbank.de/konzern/newsroom/pressemitteilungen/2026/20261202-pm-altersvorsorgedepot.pdf%3B2026-12-11",
+    "checkedDate": "2026-12-30",
+    "certification": "Nicht geprüft"
   }
 ]
